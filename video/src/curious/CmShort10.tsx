@@ -65,7 +65,7 @@ const Photo: React.FC<{ src: string; credit: string; zoom?: [number, number]; or
   const lf = useCurrentFrame();
   return (
     <AbsoluteFill style={{ background: "#050507" }}>
-      <Img src={staticFile(`cm10/img/${src}`)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", transform: `scale(${interpolate(lf, [0, 150], zoom, cl)})`, transformOrigin: origin }} />
+      <Img src={staticFile(`cm10/img/${src}`)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: origin, transform: `scale(${interpolate(lf, [0, 150], zoom, cl)})`, transformOrigin: origin }} />
       <div style={{ position: "absolute", left: 50, top: 1560, right: 50, fontFamily: "Pretendard", fontWeight: 800, fontSize: 26, color: "#FFFFFF", background: "rgba(0,0,0,0.6)", padding: "6px 14px", borderRadius: 8 }}>{credit}</div>
       <Badge text="REAL IMAGE" color="#9FE3B0" />
     </AbsoluteFill>
@@ -133,11 +133,11 @@ const plan = (n: number, L: number[], E: number): { scenes: [number, React.React
     };
   return {
     scenes: [
-      [0, <Photo src="sprite2.jpg" credit={CR.sprite2} zoom={[2.2, 2.5]} origin="72% 55%" />],
+      [0, <Photo src="sprite2.jpg" credit={CR.sprite2} zoom={[1.3, 1.45]} origin="43% 55%" />],
       [L[1], <Land shot={(s) => ({ pos: V(-30 + s * 3, 60, 520), look: V(0, 150, 0), fov: 60 })} night>{(s) => <Storm t={s} />}</Land>],
-      [L[2], <Photo src="sprite.jpg" credit={CR.sprite} zoom={[1.6, 1.8]} origin="82% 45%" />],
+      [L[2], <Photo src="sprite.jpg" credit={CR.sprite} zoom={[1.2, 1.35]} origin="85% 45%" />],
       [L[3], <Land shot={(s) => ({ pos: V(150 - s * 4, 100, 440), look: V(0, 170, 0), fov: 60 })} night>{(s) => <Storm t={s} />}</Land>],
-      [L[4], <Photo src="sprite2.jpg" credit={CR.sprite2} zoom={[1.4, 1.6]} origin="72% 55%" />],
+      [L[4], <Photo src="sprite2.jpg" credit={CR.sprite2} zoom={[1.1, 1.25]} origin="43% 55%" />],
     ],
     over: [
       [0, L[1], <Top><Box size={80}>Red jellyfish<br />80 km up?</Box></Top>],
