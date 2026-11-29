@@ -1,0 +1,9 @@
+[
+ {"name":"wow-never","url":"https://en.wikipedia.org/wiki/Wow!_signal","find":"Despite numerous follow-up searches","until":"has been confirmed.","marks":["has never recurred"],"source":"Wikipedia"},
+ {"name":"wow-2024","url":"https://en.wikipedia.org/wiki/Wow!_signal","find":"In August 2024, the Planetary Habitability Laboratory","until":"surge in brightness.","marks":["likely caused by a rare astrophysical event"],"source":"Wikipedia"},
+ {"name":"sprite-1989","url":"https://en.wikipedia.org/wiki/Sprite_(lightning)","find":"They were first documented photographically","until":"known as a sprite.","marks":["accidentally captured the first image"],"source":"Wikipedia"},
+ {"name":"tunguska-nocrater","url":"https://en.wikipedia.org/wiki/Tunguska_event","find":"To their surprise, there was no crater at ground zero.","until":"still standing upright.","marks":["there was no crater at ground zero"],"source":"Wikipedia"},
+ {"name":"steve-swarm","url":"https://en.wikipedia.org/wiki/STEVE","find":"According to analysis of satellite data","until":"ribbon of hot plasma","marks":["ribbon of hot plasma"],"source":"Wikipedia"},
+ {"name":"sky-origin","url":"https://en.wikipedia.org/wiki/Skyquake","find":"Their origin has not been positively identified.","until":"more than one reason.","marks":["Their origin has not been positively identified"],"source":"Wikipedia"},
+ {"name":"ball-2012","url":"https://en.wikipedia.org/wiki/Ball_lightning","find":"In January 2014, scientists from Northwest Normal University","until":"Tibetan Plateau.","marks":["made by chance"],"source":"Wikipedia"}
+]

@@ -1,0 +1,128 @@
+{
+ "wow-never": {
+  "w": 1403,
+  "h": 146,
+  "source": "Wikipedia",
+  "marks": {
+   "has never recurred": [
+    {
+     "x": 1337,
+     "y": 56,
+     "w": 52,
+     "h": 34
+    },
+    {
+     "x": 12,
+     "y": 108,
+     "w": 208,
+     "h": 34
+    }
+   ]
+  }
+ },
+ "wow-2024": {
+  "w": 1423,
+  "h": 198,
+  "source": "Wikipedia",
+  "marks": {
+   "likely caused by a rare astrophysical event": [
+    {
+     "x": 78,
+     "y": 108,
+     "w": 601,
+     "h": 34
+    }
+   ]
+  }
+ },
+ "sprite-1989": {
+  "w": 1385,
+  "h": 198,
+  "source": "Wikipedia",
+  "marks": {
+   "accidentally captured the first image": [
+    {
+     "x": 460,
+     "y": 108,
+     "w": 511,
+     "h": 34
+    }
+   ]
+  }
+ },
+ "tunguska-nocrater": {
+  "w": 1425,
+  "h": 146,
+  "source": "Wikipedia",
+  "marks": {
+   "there was no crater at ground zero": [
+    {
+     "x": 144,
+     "y": 56,
+     "w": 318,
+     "h": 34
+    },
+    {
+     "x": 462,
+     "y": 56,
+     "w": 171,
+     "h": 34
+    },
+    {
+     "x": 462,
+     "y": 56,
+     "w": 171,
+     "h": 34
+    }
+   ]
+  }
+ },
+ "steve-swarm": {
+  "w": 873,
+  "h": 198,
+  "source": "Wikipedia",
+  "marks": {
+   "ribbon of hot plasma": [
+    {
+     "x": 195,
+     "y": 160,
+     "w": 187,
+     "h": 34
+    },
+    {
+     "x": 382,
+     "y": 160,
+     "w": 103,
+     "h": 34
+    },
+    {
+     "x": 382,
+     "y": 160,
+     "w": 103,
+     "h": 34
+    }
+   ]
+  }
+ },
+ "ball-2012": {
+  "w": 670,
+  "h": 354,
+  "source": "Wikipedia",
+  "marks": {
+   "made by chance": [
+    {
+     "x": 501,
+     "y": 212,
+     "w": 123,
+     "h": 34
+    },
+    {
+     "x": 12,
+     "y": 264,
+     "w": 103,
+     "h": 34
+    }
+   ]
+  }
+ }
+}
