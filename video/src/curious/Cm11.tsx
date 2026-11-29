@@ -199,7 +199,14 @@ const Scoreboard: React.FC = () => {
 };
 
 // ---------------- the edit ----------------
-export const CRED: Record<string, string> = {};
+export const CRED: Record<string, string> = {
+  fingers: "Water-immersion wrinkling on a sole · Lincanary, public domain (Wikimedia Commons)",
+  porcupine: "Porcupine quills · Gaurav Dhwaj Khadka, CC BY-SA 4.0 (Wikimedia Commons)",
+  dogyawn: "Dog yawning · Picography, CC0 (Wikimedia Commons)",
+  baby: "Yawning infant · Martin Falbisoner, CC BY-SA 4.0 (Wikimedia Commons)",
+  cat: "Arched cats · Panini!, CC BY-SA 4.0 (Wikimedia Commons)",
+  sun: "Sunlight · Harshil A, CC BY-SA 4.0 (Wikimedia Commons)",
+};
 const P = (k: string, zoom?: [number, number], origin?: string) => <Photo src={`${k}.jpg`} credit={CRED[k] ?? k} fit="cover" zoom={zoom} origin={origin} />;
 const TORSO = (s: number) => <Torso t={s} />;
 const FING = (w: number, cut = false) => (s: number) => <Finger wrinkle={Math.min(1, w + s * 0.08)} cut={cut} />;
@@ -222,7 +229,7 @@ const SCENES: [number, React.ReactNode][] = [
   [S(6), <Body shot={(s) => ({ pos: V(0.8, 2.2, 2.2), look: V(0, 1.9, 0), fov: 45 })} still>{TORSO}</Body>],
   [S(7), <Body shot={orbit(6, 0.2, [0, 0, 0], 1.2, 0.1)}>{TORSO}</Body>],
   [S(8), <Cards title="Charles Osborne (Wikipedia)" items={["hiccups from 1922 to 1990", "68 years", "~430 million hiccups"]} />],
-  [S(10), <Body shot={orbit(5, 0.5, [0, -0.4, 0], 2.0, 0.1)}>{TORSO}</Body>],
+  [S(10), P("baby", [1.2, 1.35])],
   [S(11), <Percent lo={0} hi={2.5} label="premature babies: ~2.5% of their time hiccuping (Wikipedia)" />],
   [S(12), <Body shot={(s) => ({ pos: V(2.5, -0.4, 4.5), look: V(0.2, -0.6, 0), fov: 45 })} still>{TORSO}</Body>],
   [S(14), <Cards title="hiccups described in (Wikipedia)" items={["humans", "cats, rats, rabbits", "dogs, horses"]} />],
@@ -236,21 +243,25 @@ const SCENES: [number, React.ReactNode][] = [
   [S(27), <Body shot={fingShot}>{FING(1)}</Body>],
   [S(28), <Cards title="does it help grip? (Wikipedia)" items={["2014: no benefit found", "2021: ~20% less force on wet objects"]} />],
   [S(29), P("fingers", [1.05, 1.15])],
-  [S(30), <Body shot={headShot}>{HEADS}</Body>],
+  [S(30), P("baby")],
+  [S(31), <Body shot={headShot}>{HEADS}</Body>],
   [S(32), <Body shot={(s) => ({ pos: V(3, 1, 7), look: V(0, 0, 0), fov: 45 })} still>{HEADS}</Body>],
   [S(33), P("dogyawn")],
   [S(35), <Body shot={headShot}>{HEADS}</Body>],
   [S(36), <Cards title="why is it contagious? (Wikipedia)" items={["empathy?", "cooling the brain?", "researchers still disagree"]} />],
   [S(38), <Body shot={(s) => ({ pos: V(-3, 1, 7), look: V(0, 0, 0), fov: 45 })} still>{HEADS}</Body>],
   [S(39), P("dogyawn", [1.2, 1.35])],
-  [S(40), P("goose")],
+  [S(40), <Body shot={skinShot}>{SKIN(0.2)}</Body>],
   [S(42), <Body shot={skinShot}>{SKIN(0)}</Body>],
-  [S(44), P("porcupine")],
+  [S(44), P("cat")],
+  [S(45), P("porcupine")],
   [S(46), <Body shot={orbit(6, 2.5, [0, -0.3, 0], 1.6, 0.08)}>{SKIN(0.3)}</Body>],
-  [S(48), P("goose", [1.2, 1.35])],
-  [S(50), <Body shot={sneezeShot} dark>{SNEEZE}</Body>],
+  [S(48), <Body shot={orbit(5, 2.0, [0, -0.3, 0], 2.4, 0.08)}>{SKIN(1)}</Body>],
+  [S(50), P("sun")],
+  [S(51), <Body shot={sneezeShot} dark>{SNEEZE}</Body>],
   [S(53), <Percent lo={18} hi={35} label="18–35% of people (Wikipedia)" />],
-  [S(55), <Body shot={sneezeShot} dark>{SNEEZE}</Body>],
+  [S(55), P("sun", [1.2, 1.4])],
+  [S(56), <Body shot={sneezeShot} dark>{SNEEZE}</Body>],
   [S(57), <Body shot={(s) => ({ pos: V(1.5, 0.5, 6), look: V(1, 0.5, 0), fov: 45 })} dark still>{SNEEZE}</Body>],
   [S(58), <Body shot={sneezeShot} dark>{SNEEZE}</Body>],
   [S(60), <Body shot={sleepShot} dark>{SLEEP}</Body>],
