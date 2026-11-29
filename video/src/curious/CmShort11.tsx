@@ -104,7 +104,7 @@ const plan = (n: number, L: number[], E: number): { scenes: [number, React.React
     return {
       scenes: [
         [0, <Land shot={orbit(8.5, 0.4, 0.2, 0, 0.15, 50)}>{(s) => <Torso t={s} />}</Land>],
-        [L[1], <Land shot={(s) => ({ pos: V(0.6, 2.2, 2.6), look: V(0, 1.6, 0), fov: 55 })}>{(s) => <Torso t={s} />}</Land>],
+        [L[1], <Land shot={orbit(7, 1.2, 0.8, 0.7, 0.15, 50)}>{(s) => <Torso t={s} />}</Land>],
         [L[2], <Land shot={(s) => ({ pos: V(2.5, -0.5, 6), look: V(0.2, -0.6, 0), fov: 55 })}>{(s) => <Torso t={s} />}</Land>],
         [L[3], <Land shot={orbit(8.5, 0.4, 0.2, 1.4, 0.15, 50)}>{(s) => <Torso t={s} />}</Land>],
         [L[4], <Land shot={orbit(9, 0.4, 0.2, 2.6, 0.15, 50)}>{(s) => <Torso t={s} />}</Land>],
@@ -122,7 +122,7 @@ const plan = (n: number, L: number[], E: number): { scenes: [number, React.React
   return {
     scenes: [
       [0, <Land shot={orbit(8, 4, 0, 0.7, 0.1, 55)} night>{(s) => <Sleeper t={s} period={2.2} />}</Land>],
-      [L[1], <Land shot={(s) => ({ pos: V(1.5, 1.4, -5), look: V(0, 0.3, -1.5), fov: 55 })} night>{(s) => <Sleeper t={s} period={2.2} />}</Land>],
+      [L[1], <Land shot={(s) => ({ pos: V(3.5, 3, -7), look: V(0, 0.2, -1), fov: 55 })} night>{(s) => <Sleeper t={s} period={2.2} />}</Land>],
       [L[2], <Land shot={orbit(7, 3, 0, 1.6, 0.1, 55)} night>{(s) => <Sleeper t={s} period={2.2} />}</Land>],
       [L[3], <Land shot={orbit(9, 5, 0, 2.4, 0.1, 55)} night>{(s) => <Sleeper t={s} period={2.2} />}</Land>],
       [L[4], <Land shot={orbit(8, 4, 0, 3.2, 0.1, 55)} night>{(s) => <Sleeper t={s} period={2.2} />}</Land>],
