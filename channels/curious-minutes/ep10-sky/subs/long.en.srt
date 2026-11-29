@@ -1,0 +1,799 @@
+1
+00:00:00,050 --> 00:00:01,543
+You'd never expect a signal from
+
+2
+00:00:01,563 --> 00:00:04,346
+space to last 72 seconds.
+
+3
+00:00:04,366 --> 00:00:06,861
+But in 1977, one did, and it
+
+4
+00:00:06,881 --> 00:00:09,088
+never came back. What sent it, actually?
+
+5
+00:00:09,108 --> 00:00:10,908
+That's the first of six strange
+
+6
+00:00:10,928 --> 00:00:12,379
+things seen in the sky.
+
+7
+00:00:12,399 --> 00:00:13,499
+For each one, we'll look at what
+
+8
+00:00:13,519 --> 00:00:15,644
+scientists actually found, and give an honest
+
+9
+00:00:15,664 --> 00:00:18,788
+verdict: solved, best guess, or still unknown.
+
+10
+00:00:18,808 --> 00:00:20,699
+Number one: the Wow! signal.
+
+11
+00:00:20,719 --> 00:00:24,376
+In 1977, Ohio State University ran a radio
+
+12
+00:00:24,396 --> 00:00:27,171
+telescope called Big Ear. Its job was to
+
+13
+00:00:27,191 --> 00:00:29,966
+listen for signals from other civilizations.
+
+14
+00:00:29,986 --> 00:00:33,656
+It listened at a frequency near 1420 megahertz.
+
+15
+00:00:33,676 --> 00:00:36,921
+That's the frequency hydrogen naturally gives off, and
+
+16
+00:00:36,941 --> 00:00:40,678
+scientists had suggested in 1959 that aliens might
+
+17
+00:00:40,698 --> 00:00:41,973
+use it to be noticed.
+
+18
+00:00:41,993 --> 00:00:45,014
+On August 15, a strong, narrow signal showed
+
+19
+00:00:45,034 --> 00:00:47,561
+up. A few days later, astronomer Jerry Ehman
+
+20
+00:00:47,581 --> 00:00:49,381
+was checking the printouts by hand.
+
+21
+00:00:49,401 --> 00:00:52,607
+He circled the code 6EQUJ5 and
+
+22
+00:00:52,627 --> 00:00:54,723
+wrote one word beside it: Wow!
+
+23
+00:00:54,743 --> 00:00:56,680
+That code isn't a message. It's just the
+
+24
+00:00:56,700 --> 00:01:00,529
+signal's strength, printed one character every twelve seconds.
+
+25
+00:01:00,549 --> 00:01:02,819
+And the signal sat on one narrow
+
+26
+00:01:02,839 --> 00:01:05,558
+frequency, the way a radio transmitter would.
+
+27
+00:01:05,578 --> 00:01:07,883
+The telescope could only watch one patch of
+
+28
+00:01:07,903 --> 00:01:11,367
+sky for about 72 seconds, as Earth turned.
+
+29
+00:01:11,387 --> 00:01:13,413
+The signal lasted that whole window.
+
+30
+00:01:13,433 --> 00:01:15,502
+Then it was gone. Ehman searched for it again
+
+31
+00:01:15,522 --> 00:01:19,312
+in the following months. Other teams searched for decades,
+
+32
+00:01:19,332 --> 00:01:22,847
+and in 2022, two telescopes looked again. Nothing.
+
+33
+00:01:22,867 --> 00:01:25,838
+Ideas have come and gone. A reflection off space
+
+34
+00:01:25,858 --> 00:01:30,772
+junk. Hydrogen clouds around two comets, which astronomers rejected
+
+35
+00:01:30,792 --> 00:01:33,018
+because the comets were in the wrong place.
+
+36
+00:01:33,038 --> 00:01:35,863
+In 2024, one team proposed a rare
+
+37
+00:01:35,883 --> 00:01:38,658
+natural flare in a cold hydrogen cloud,
+
+38
+00:01:38,678 --> 00:01:41,466
+based on observations from the Arecibo Observatory.
+
+39
+00:01:41,486 --> 00:01:43,692
+It's a preprint, not a confirmed answer.
+
+40
+00:01:43,712 --> 00:01:46,121
+And without a second detection, nobody can
+
+41
+00:01:46,141 --> 00:01:48,473
+test any of these ideas properly.
+
+42
+00:01:48,493 --> 00:01:50,424
+Ehman himself warned against drawing
+
+43
+00:01:50,444 --> 00:01:52,881
+vast conclusions from half-vast data.
+
+44
+00:01:52,901 --> 00:01:56,668
+Verdict: still unknown. One strong signal, never seen again.
+
+45
+00:01:56,688 --> 00:01:58,658
+Number two: the red jellyfish.
+
+46
+00:01:58,678 --> 00:02:02,247
+High above thunderstorms, giant red shapes sometimes
+
+47
+00:02:02,267 --> 00:02:03,979
+flash in the night sky. Some look
+
+48
+00:02:03,999 --> 00:02:06,219
+like carrots. Some look like jellyfish.
+
+49
+00:02:06,239 --> 00:02:08,752
+They're called sprites. They appear between 50
+
+50
+00:02:08,772 --> 00:02:11,167
+and 90 kilometers up, far above the
+
+51
+00:02:11,187 --> 00:02:13,462
+clouds where normal lightning lives.
+
+52
+00:02:13,482 --> 00:02:16,224
+Reports of strange flashes above storms go
+
+53
+00:02:16,244 --> 00:02:18,482
+back at least to 1886. But for
+
+54
+00:02:18,502 --> 00:02:20,484
+a long time, nobody had a picture.
+
+55
+00:02:20,504 --> 00:02:23,561
+Then, in 1989, scientists from the University
+
+56
+00:02:23,581 --> 00:02:25,662
+of Minnesota were using a low-light video
+
+57
+00:02:25,682 --> 00:02:27,801
+camera, and caught one by accident.
+
+58
+00:02:27,821 --> 00:02:30,563
+Since then, sprites have been filmed thousands of times,
+
+59
+00:02:30,583 --> 00:02:33,158
+from the ground, from planes, and from space.
+
+60
+00:02:33,178 --> 00:02:37,142
+In 2016, they were even seen above Hurricane Matthew.
+
+61
+00:02:37,162 --> 00:02:40,749
+And since 2022, NASA has collected sprite photos from
+
+62
+00:02:40,769 --> 00:02:43,589
+the public, in a project called Spritacular.
+
+63
+00:02:43,609 --> 00:02:46,860
+The biggest jellyfish sprites can be about 50 kilometers
+
+64
+00:02:46,880 --> 00:02:49,657
+wide. And each one lasts only a split second.
+
+65
+00:02:49,677 --> 00:02:52,290
+So what are they? Sprites are electrical discharges in
+
+66
+00:02:52,310 --> 00:02:54,823
+the thin upper air, usually set off by a
+
+67
+00:02:54,843 --> 00:02:57,506
+powerful kind of lightning called positive lightning.
+
+68
+00:02:57,526 --> 00:02:59,314
+They're cold, more like the glow inside
+
+69
+00:02:59,334 --> 00:03:01,504
+a fluorescent tube than a lightning bolt.
+
+70
+00:03:01,524 --> 00:03:03,516
+NASA notes that some details are still
+
+71
+00:03:03,536 --> 00:03:06,377
+being studied. Not every storm makes sprites,
+
+72
+00:03:06,397 --> 00:03:08,460
+and nobody knows exactly why.
+
+73
+00:03:08,480 --> 00:03:11,224
+Verdict: solved. Electrical discharges high
+
+74
+00:03:11,244 --> 00:03:13,526
+above storms, triggered by lightning.
+
+75
+00:03:13,546 --> 00:03:16,103
+Number three: the explosion with no crater.
+
+76
+00:03:16,123 --> 00:03:19,111
+On the morning of June 30, 1908,
+
+77
+00:03:19,131 --> 00:03:21,499
+something exploded over a remote forest in
+
+78
+00:03:21,519 --> 00:03:23,740
+Siberia, near the Tunguska River.
+
+79
+00:03:23,760 --> 00:03:26,493
+The blast knocked people to the ground and shattered
+
+80
+00:03:26,513 --> 00:03:30,545
+windows up to 200 kilometers away. Seismic stations recorded
+
+81
+00:03:30,565 --> 00:03:32,902
+it, and its pressure waves were detected around the
+
+82
+00:03:32,922 --> 00:03:36,201
+world. For several nights after, the skies over Europe
+
+83
+00:03:36,221 --> 00:03:39,266
+and western Asia glowed unusually bright.
+
+84
+00:03:39,286 --> 00:03:41,649
+Because the area was so remote, the first
+
+85
+00:03:41,669 --> 00:03:46,504
+scientific expedition didn't go until 1921. In 1927,
+
+86
+00:03:46,524 --> 00:03:48,949
+Leonid Kulik finally reached the center.
+
+87
+00:03:48,969 --> 00:03:51,501
+He expected a huge crater. There wasn't one.
+
+88
+00:03:51,521 --> 00:03:53,783
+Later, his team drained a small bog he
+
+89
+00:03:53,803 --> 00:03:55,898
+thought might be a crater. At the bottom,
+
+90
+00:03:55,918 --> 00:03:57,731
+they found an old tree stump.
+
+91
+00:03:57,751 --> 00:04:01,183
+Instead, millions of trees lay flat across more
+
+92
+00:04:01,203 --> 00:04:04,416
+than 2,000 square kilometers, all pointing away from
+
+93
+00:04:04,436 --> 00:04:06,473
+the center like a giant butterfly.
+
+94
+00:04:06,493 --> 00:04:08,324
+And right at the center, the trees were
+
+95
+00:04:08,344 --> 00:04:11,014
+still standing, but stripped of their branches.
+
+96
+00:04:11,034 --> 00:04:13,784
+Today, most scientists think a space rock, around
+
+97
+00:04:13,804 --> 00:04:16,842
+50 to 60 meters across, exploded in the
+
+98
+00:04:16,862 --> 00:04:20,039
+air, five to ten kilometers up. An airburst.
+
+99
+00:04:20,059 --> 00:04:21,709
+So there was no crater to find.
+
+100
+00:04:21,729 --> 00:04:24,671
+The energy is often estimated at 10 to 15
+
+101
+00:04:24,691 --> 00:04:28,011
+megatons of TNT, enough to destroy a big city.
+
+102
+00:04:28,031 --> 00:04:29,985
+But nobody has found a confirmed piece of
+
+103
+00:04:30,005 --> 00:04:32,430
+it. And scientists still argue about whether it
+
+104
+00:04:32,450 --> 00:04:35,216
+was a rocky asteroid or an icy comet.
+
+105
+00:04:35,236 --> 00:04:38,088
+Verdict: best guess. An airburst from space,
+
+106
+00:04:38,108 --> 00:04:40,533
+but exactly what exploded is still debated.
+
+107
+00:04:40,553 --> 00:04:43,235
+Number four: the purple ribbon called Steve.
+
+108
+00:04:43,255 --> 00:04:47,074
+For decades, aurora photographers in Canada noticed something
+
+109
+00:04:47,094 --> 00:04:49,657
+odd: a thin purple ribbon of light across
+
+110
+00:04:49,677 --> 00:04:52,433
+the sky, sometimes with green stripes below it.
+
+111
+00:04:52,453 --> 00:04:54,116
+It didn't look like a normal aurora.
+
+112
+00:04:54,136 --> 00:04:56,693
+A Facebook group of aurora chasers in
+
+113
+00:04:56,713 --> 00:04:59,433
+Alberta started calling it a proton arc.
+
+114
+00:04:59,453 --> 00:05:01,628
+Then a physicist from the University of Calgary,
+
+115
+00:05:01,648 --> 00:05:04,406
+Eric Donovan, saw their photos. He suspected that
+
+116
+00:05:04,426 --> 00:05:07,509
+idea was wrong, because proton auroras can't be
+
+117
+00:05:07,529 --> 00:05:08,853
+seen by the human eye.
+
+118
+00:05:08,873 --> 00:05:10,578
+So he matched the time and place
+
+119
+00:05:10,598 --> 00:05:13,123
+of one sighting with data from Swarm,
+
+120
+00:05:13,143 --> 00:05:15,381
+a European Space Agency satellite mission.
+
+121
+00:05:15,401 --> 00:05:17,688
+The photographers had already given it a nickname,
+
+122
+00:05:17,708 --> 00:05:20,241
+Steve, after a joke in an animated movie.
+
+123
+00:05:20,261 --> 00:05:22,462
+Scientists kept the name and turned it into
+
+124
+00:05:22,482 --> 00:05:25,665
+an acronym: Strong Thermal Emission Velocity Enhancement.
+
+125
+00:05:25,685 --> 00:05:28,248
+The satellite data showed a ribbon of hot
+
+126
+00:05:28,268 --> 00:05:32,575
+gas, about 25 kilometers wide and 450 kilometers
+
+127
+00:05:32,595 --> 00:05:36,191
+up, around 3,000 degrees Celsius, flowing at 6
+
+128
+00:05:36,211 --> 00:05:38,957
+kilometers per second. Outside the ribbon, the gas
+
+129
+00:05:38,977 --> 00:05:41,360
+moved at about 10 meters per second.
+
+130
+00:05:41,380 --> 00:05:43,455
+It usually lasts twenty minutes to an hour,
+
+131
+00:05:43,475 --> 00:05:44,988
+and it has been seen in Canada, the
+
+132
+00:05:45,008 --> 00:05:48,989
+UK, Alaska, Australia, New Zealand, and Denmark.
+
+133
+00:05:49,009 --> 00:05:53,079
+In 2018, researchers linked Steve to a fast stream
+
+134
+00:05:53,099 --> 00:05:55,437
+of hot charged particles. And they found it isn't
+
+135
+00:05:55,457 --> 00:05:59,152
+caused by particles raining down, like a normal aurora.
+
+136
+00:05:59,172 --> 00:06:01,612
+Verdict: solved. Not an aurora, but a river
+
+137
+00:06:01,632 --> 00:06:03,965
+of hot gas high above the planet.
+
+138
+00:06:03,985 --> 00:06:06,093
+Number five: the booms from the sky.
+
+139
+00:06:06,113 --> 00:06:08,925
+All over the world, people report loud booms from
+
+140
+00:06:08,945 --> 00:06:11,841
+the sky. They sound like cannon fire or distant
+
+141
+00:06:11,861 --> 00:06:14,439
+thunder, but there's no storm and no plane.
+
+142
+00:06:14,459 --> 00:06:17,942
+They're called skyquakes, and they have local names everywhere.
+
+143
+00:06:17,962 --> 00:06:20,007
+In New York, they're the Guns of the Seneca.
+
+144
+00:06:20,027 --> 00:06:22,904
+In Japan, uminari, cries from the sea.
+
+145
+00:06:22,924 --> 00:06:26,457
+In 1804, the explorers Lewis and Clark heard them
+
+146
+00:06:26,477 --> 00:06:29,503
+in Montana. Clark wrote: the cause we can't account.
+
+147
+00:06:29,523 --> 00:06:30,928
+Reports often come from places
+
+148
+00:06:30,948 --> 00:06:32,619
+near lakes or the sea.
+
+149
+00:06:32,639 --> 00:06:36,252
+Scientists have proposed many causes: meteors breaking the
+
+150
+00:06:36,272 --> 00:06:39,617
+sound barrier, shallow earthquakes, gas escaping from the
+
+151
+00:06:39,637 --> 00:06:42,394
+ground, distant thunder carried by the air, even
+
+152
+00:06:42,414 --> 00:06:44,915
+waves crashing on rocky shores.
+
+153
+00:06:44,935 --> 00:06:47,310
+Military jets have been suggested too. But that
+
+154
+00:06:47,330 --> 00:06:50,329
+can't explain reports from before supersonic flight.
+
+155
+00:06:50,349 --> 00:06:52,786
+No single explanation has been confirmed. They
+
+156
+00:06:52,806 --> 00:06:55,057
+probably happen for more than one reason.
+
+157
+00:06:55,077 --> 00:06:59,069
+Verdict: still unknown. Probably several causes, none proven.
+
+158
+00:06:59,089 --> 00:07:00,864
+Number six: ball lightning.
+
+159
+00:07:00,884 --> 00:07:03,991
+For centuries, people have described glowing balls
+
+160
+00:07:04,011 --> 00:07:06,536
+of light during thunderstorms, from the size
+
+161
+00:07:06,556 --> 00:07:08,859
+of a pea to several meters wide.
+
+162
+00:07:08,879 --> 00:07:11,079
+Unlike a normal lightning flash, they seem
+
+163
+00:07:11,099 --> 00:07:13,889
+to last for seconds. They float, drift,
+
+164
+00:07:13,909 --> 00:07:15,854
+and sometimes vanish with a bang.
+
+165
+00:07:15,874 --> 00:07:18,599
+Some accounts say they passed through solid walls. Some
+
+166
+00:07:18,619 --> 00:07:22,052
+describe them exploding and leaving a smell of sulfur.
+
+167
+00:07:22,072 --> 00:07:24,905
+In 2014, on a flight in Scotland, the
+
+168
+00:07:24,925 --> 00:07:27,476
+crew reported ball lightning in the cabin, just
+
+169
+00:07:27,496 --> 00:07:29,983
+before lightning struck the plane's nose.
+
+170
+00:07:30,003 --> 00:07:31,754
+But for a long time, scientists
+
+171
+00:07:31,774 --> 00:07:34,169
+had almost no data, just stories.
+
+172
+00:07:34,189 --> 00:07:38,417
+Then, in July 2012, Chinese researchers studying lightning
+
+173
+00:07:38,437 --> 00:07:41,294
+on the Tibetan Plateau got lucky. Their cameras
+
+174
+00:07:41,314 --> 00:07:44,583
+filmed a glowing ball, about five meters wide,
+
+175
+00:07:44,603 --> 00:07:46,503
+forming after a lightning strike.
+
+176
+00:07:46,523 --> 00:07:48,028
+It lasted about one and a half
+
+177
+00:07:48,048 --> 00:07:50,988
+seconds. And its light contained silicon, iron,
+
+178
+00:07:51,008 --> 00:07:53,191
+and calcium, which are found in soil.
+
+179
+00:07:53,211 --> 00:07:56,649
+That fits an idea that lightning vaporizes soil, and
+
+180
+00:07:56,669 --> 00:07:59,401
+the glowing vapor slowly burns in the air.
+
+181
+00:07:59,421 --> 00:08:02,215
+Labs have made glowing balls with microwaves and
+
+182
+00:08:02,235 --> 00:08:04,460
+electric sparks too. But it's still unclear whether
+
+183
+00:08:04,480 --> 00:08:07,017
+these are the same thing seen in storms.
+
+184
+00:08:07,037 --> 00:08:09,077
+Verdict: still unknown. One great
+
+185
+00:08:09,097 --> 00:08:11,117
+clue, but no complete answer.
+
+186
+00:08:11,137 --> 00:08:12,837
+So here's the scoreboard for the sky.
+
+187
+00:08:12,857 --> 00:08:15,048
+The Wow! signal: still unknown.
+
+188
+00:08:15,068 --> 00:08:17,288
+The red jellyfish sprites: solved.
+
+189
+00:08:17,308 --> 00:08:19,764
+The Tunguska explosion: best guess.
+
+190
+00:08:19,784 --> 00:08:21,937
+Steve, the purple ribbon: solved.
+
+191
+00:08:21,957 --> 00:08:24,435
+The booms from the sky: still unknown.
+
+192
+00:08:24,455 --> 00:08:26,521
+Ball lightning: still unknown.
+
+193
+00:08:26,541 --> 00:08:29,012
+The sky is right above us every night,
+
+194
+00:08:29,032 --> 00:08:31,220
+and it still has secrets. Some were solved
+
+195
+00:08:31,240 --> 00:08:33,311
+by an accident, a camera test, or a
+
+196
+00:08:33,331 --> 00:08:35,676
+lucky photo. The rest are still waiting.
+
+197
+00:08:35,696 --> 00:08:38,246
+Photos are credited on screen, and the 3D
+
+198
+00:08:38,266 --> 00:08:41,153
+scenes are illustrations based on the sources.
+
+199
+00:08:41,173 --> 00:08:42,548
+Which one surprised you most?
+
+200
+00:08:42,568 --> 00:08:43,805
+Tell me in the comments.
