@@ -133,11 +133,11 @@ const plan = (n: number, L: number[], E: number): { scenes: [number, React.React
     };
   return {
     scenes: [
-      [0, <Photo src="sprite.jpg" credit={CR.sprite} zoom={[2.2, 2.5]} origin="72% 55%" />],
+      [0, <Photo src="sprite2.jpg" credit={CR.sprite2} zoom={[2.2, 2.5]} origin="72% 55%" />],
       [L[1], <Land shot={(s) => ({ pos: V(-30 + s * 3, 60, 520), look: V(0, 150, 0), fov: 60 })} night>{(s) => <Storm t={s} />}</Land>],
-      [L[2], <Photo src="sprite2.jpg" credit={CR.sprite2} zoom={[1.6, 1.8]} origin="82% 45%" />],
+      [L[2], <Photo src="sprite.jpg" credit={CR.sprite} zoom={[1.6, 1.8]} origin="82% 45%" />],
       [L[3], <Land shot={(s) => ({ pos: V(150 - s * 4, 100, 440), look: V(0, 170, 0), fov: 60 })} night>{(s) => <Storm t={s} />}</Land>],
-      [L[4], <Photo src="sprite.jpg" credit={CR.sprite} zoom={[1.4, 1.6]} origin="72% 55%" />],
+      [L[4], <Photo src="sprite2.jpg" credit={CR.sprite2} zoom={[1.4, 1.6]} origin="72% 55%" />],
     ],
     over: [
       [0, L[1], <Top><Box size={80}>Red jellyfish<br />80 km up?</Box></Top>],

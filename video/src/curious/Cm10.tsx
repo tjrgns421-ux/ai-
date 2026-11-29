@@ -154,7 +154,6 @@ const Land: React.FC<{ shot: ShotFn; children: (s: number) => React.ReactNode; b
   );
 };
 const orbit = (r: number, h: number, look: [number, number, number] = [0, 0, 0], a0 = 0, sp = 0.05, fov = 45): ShotFn => (s) => ({ pos: V(look[0] + Math.sin(a0 + s * sp) * r, look[1] + h, look[2] + Math.cos(a0 + s * sp) * r), look: V(...look), fov });
-const top = (h: number, fov = 45): ShotFn => (s) => ({ pos: V(0.01, h - s * h * 0.02, 0.01), look: V(0, 0, 0), up: V(0, 0, -1), fov });
 const Window72: React.FC = () => {
   const lf = useCurrentFrame();
   const x = interpolate(lf, [0, 150], [260, 1660], cl);
@@ -190,9 +189,9 @@ const SpectrumBars: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: "#05070F" }}>
       <svg width={1920} height={1080}>
-        <text x={960} y={160} textAnchor="middle" fontFamily="Pretendard" fontWeight={900} fontSize={52} fill={YEL}>light from the 2012 ball (Wikipedia)</text>
-        {els.map(([n, c], i) => { const on = interpolate(lf, [i * 14, i * 14 + 10], [0, 1], cl); return <g key={n} opacity={on}><rect x={260 + i * 290} y={300} width={60} height={420} rx={10} fill={c} /><text x={290 + i * 290} y={800} textAnchor="middle" fontFamily="Pretendard" fontWeight={900} fontSize={42} fill="#FFFFFF">{n}</text></g>; })}
-        <text x={960} y={920} textAnchor="middle" fontFamily="Pretendard" fontWeight={800} fontSize={38} fill="#FFFFFF" opacity={0.8}>silicon, iron and calcium are found in soil</text>
+        <text x={960} y={400} textAnchor="middle" fontFamily="Pretendard" fontWeight={900} fontSize={48} fill={YEL}>light from the 2012 ball (Wikipedia)</text>
+        {els.map(([n, c], i) => { const on = interpolate(lf, [i * 14, i * 14 + 10], [0, 1], cl); return <g key={n} opacity={on}><rect x={260 + i * 290} y={450} width={60} height={330} rx={10} fill={c} /><text x={290 + i * 290} y={840} textAnchor="middle" fontFamily="Pretendard" fontWeight={900} fontSize={42} fill="#FFFFFF">{n}</text></g>; })}
+        <text x={960} y={910} textAnchor="middle" fontFamily="Pretendard" fontWeight={800} fontSize={36} fill="#FFFFFF" opacity={0.8}>silicon, iron and calcium are found in soil</text>
       </svg>
       <Badge text="DIAGRAM · simplified" color="#9FE3B0" />
     </AbsoluteFill>
@@ -222,8 +221,8 @@ const Scoreboard: React.FC = () => {
 // ---------------- the edit ----------------
 export const CRED: Record<string, string> = {
   wow: "The Wow! signal printout, 1977 · Big Ear Radio Observatory and NAAPO, public domain (Wikimedia Commons)",
-  sprite: "Red sprites above South Africa, seen from the ISS · NASA/JSC/Matthew Dominick, public domain",
-  sprite2: "Red sprites over Paranal Observatory, Chile · P. Horálek/ESO, CC BY 4.0 (Wikimedia Commons)",
+  sprite2: "Red sprites above South Africa, seen from the ISS · NASA/JSC/Matthew Dominick, public domain",
+  sprite: "Red sprites over Paranal Observatory, Chile · P. Horálek/ESO, CC BY 4.0 (Wikimedia Commons)",
   tunguska: "Flattened trees at Tunguska · Leonid Kulik expedition, public domain (Wikimedia Commons)",
   steve: "Aurora with STEVE · The Modern Polymath, CC BY 4.0 (Wikimedia Commons)",
 };
@@ -251,14 +250,14 @@ const SCENES: [number, React.ReactNode][] = [
   [S(12), <Land shot={earShot} night>{EAR(0)}</Land>],
   [S(14), <Land shot={(s) => ({ pos: V(0.01, 200 - s * 3, 160), look: V(0, 0, 0), fov: 50 })} night>{EAR(1)}</Land>],
   [S(16), P("wow", [1.05, 1.15])],
-  [S(18), P("sprite", [1.8, 2.0], "72% 55%")],
+  [S(18), P("sprite2", [1.8, 2.0], "72% 55%")],
   [S(19), <Land shot={stormShot} night>{STORM}</Land>],
   [S(21), <Land shot={(s) => ({ pos: V(200 - s * 4, 80, 400), look: V(0, 160, 0), fov: 50 })} night>{STORM}</Land>],
-  [S(22), P("sprite2", [1.0, 1.15])],
+  [S(22), P("sprite", [1.0, 1.15])],
   [S(24), <Land shot={(s) => ({ pos: V(-150 + s * 4, 140, 360), look: V(0, 180, 0), fov: 50 })} night>{STORM}</Land>],
-  [S(25), P("sprite2", [1.8, 2.0], "82% 45%")],
+  [S(25), P("sprite", [1.8, 2.0], "82% 45%")],
   [S(26), <Land shot={stormShot} night>{STORM}</Land>],
-  [S(28), P("sprite", [1.1, 1.25], "70% 55%")],
+  [S(28), P("sprite2", [1.1, 1.25], "70% 55%")],
   [S(30), P("tunguska")],
   [S(31), <Land shot={orbit(380, 220, [0, 100, 0], 0.4, 0.03, 50)}>{(s) => <Taiga t={s} blast={0} fireball={Math.min(1, s / 4)} />}</Land>],
   [S(32), <Land shot={orbit(300, 160, [0, 0, 0], 1.0, 0.04, 50)}>{(s) => <Taiga t={s} blast={Math.min(1, s / 3)} />}</Land>],
