@@ -57,6 +57,8 @@ import { CmShort9, CMS9_FRAMES } from "./curious/CmShort9";
 import { CmEp10Thumb } from "./curious/Ep10Thumb";
 import { Cm10Full, CM10_FRAMES } from "./curious/Cm10";
 import { CmShort10, CMS10_FRAMES } from "./curious/CmShort10";
+import { CmEp11Thumb } from "./curious/Ep11Thumb";
+import { Cm11Full, CM11_FRAMES } from "./curious/Cm11";
 import { Sn02Cover, Sn02Thumb } from "./sn02/Thumb";
 import { Bc01Short, BC01S_DURATION } from "./bc01/Short";
 import { Ci01Full, CI01_FRAMES } from "./ConfidenceInterval/ep01/Ep01";
@@ -119,6 +121,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="CmEp08Thumb" component={CmEp08Thumb} durationInFrames={1} fps={30} width={1280} height={720} />
         <Composition id="CmEp09Thumb" component={CmEp09Thumb} durationInFrames={1} fps={30} width={1280} height={720} />
         <Composition id="CmEp10Thumb" component={CmEp10Thumb} durationInFrames={1} fps={30} width={1280} height={720} />
+        <Composition id="CmEp11Thumb" component={CmEp11Thumb} durationInFrames={1} fps={30} width={1280} height={720} />
         <Composition id="Cm04Full" component={Cm04Full} durationInFrames={CM04_FRAMES} fps={30} width={1920} height={1080} />
         <Composition id="Cm05Full" component={Cm05Full} durationInFrames={CM05_FRAMES} fps={30} width={1920} height={1080} />
         <Composition id="Cm06Full" component={Cm06Full} durationInFrames={CM06_FRAMES} fps={30} width={1920} height={1080} />
@@ -126,6 +129,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="Cm08Full" component={Cm08Full} durationInFrames={CM08_FRAMES} fps={30} width={1920} height={1080} />
         <Composition id="Cm09Full" component={Cm09Full} durationInFrames={CM09_FRAMES} fps={30} width={1920} height={1080} />
         <Composition id="Cm10Full" component={Cm10Full} durationInFrames={CM10_FRAMES} fps={30} width={1920} height={1080} />
+        <Composition id="Cm11Full" component={Cm11Full} durationInFrames={CM11_FRAMES} fps={30} width={1920} height={1080} />
         <Composition id="Cm04Test" component={Cm04Test} durationInFrames={40} fps={30} width={1920} height={1080} />
         <Composition id="CmEp03Thumb" component={CmEp03Thumb} durationInFrames={1} fps={30} width={1280} height={720} />
         <Composition id="Cm03Full" component={Cm03Full} durationInFrames={CM03_FRAMES} fps={30} width={1920} height={1080} />
