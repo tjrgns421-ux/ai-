@@ -13,7 +13,7 @@ High above thunderstorms, 50 to 90 kilometers up, giant red flashes called sprit
 
 Five more strange things in the sky are in the full video on the channel.
 
-3D scenes are illustrations.
+Images: red sprites seen from the ISS, NASA/JSC/Matthew Dominick (public domain); red sprites over Paranal, P. Horálek/ESO (CC BY 4.0, Wikimedia Commons). 3D scenes are illustrations.
 Source: Wikipedia, "Sprite (lightning)"
 
 #space #weather #science
