@@ -1,0 +1,10 @@
+[
+ {"name":"hic-osborne","url":"https://en.wikipedia.org/wiki/Hiccup","find":"had hiccups for 68 years","until":"430 million hiccups.","marks":["had hiccups for 68 years"],"source":"Wikipedia"},
+ {"name":"hic-burp","url":"https://en.wikipedia.org/wiki/Hiccup","find":"A leading hypothesis is that hiccups evolved","until":"young mammals.","marks":["greater milk consumption in young mammals"],"source":"Wikipedia"},
+ {"name":"wrinkle-1935","url":"https://en.wikipedia.org/wiki/Wrinkle","find":"In the 1935 study, however, Lewis and Pickering","until":"damaged nerve.","marks":["skin wrinkling did not occur"],"source":"Wikipedia"},
+ {"name":"yawn-dogs","url":"https://en.wikipedia.org/wiki/Yawn","find":"The study observed that 21 of 29 dogs","until":"opened his mouth.","marks":["21 of 29 dogs yawned"],"source":"Wikipedia"},
+ {"name":"yawn-disagree","url":"https://en.wikipedia.org/wiki/Yawn","find":"There is still substantial disagreement","until":"related to empathy at all.","marks":["substantial disagreement"],"source":"Wikipedia"},
+ {"name":"goose-vestigial","url":"https://en.wikipedia.org/wiki/Goose_bumps","find":"The formation of goose bumps in humans under stress","until":"vestigial reflex","marks":["vestigial reflex"],"source":"Wikipedia"},
+ {"name":"sneeze-aristotle","url":"https://en.wikipedia.org/wiki/Photic_sneeze_reflex","find":"The Greek philosopher Aristotle","until":"provoke sneezing?","marks":["Why does the heat of the sun provoke sneezing?"],"source":"Wikipedia"},
+ {"name":"jerk-theories","url":"https://en.wikipedia.org/wiki/Hypnic_jerk","find":"The causes of hypnic jerk are unclear","until":"fully accepted.","marks":["None of the several theories"],"source":"Wikipedia"}
+]

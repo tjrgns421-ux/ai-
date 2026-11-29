@@ -1,0 +1,98 @@
+{
+ "goose-vestigial": {
+  "w": 800,
+  "h": 94,
+  "source": "Wikipedia",
+  "marks": {
+   "vestigial reflex": [
+    {
+     "x": 446,
+     "y": 56,
+     "w": 203,
+     "h": 34
+    }
+   ]
+  }
+ },
+ "sneeze-aristotle": {
+  "w": 1447,
+  "h": 198,
+  "source": "Wikipedia",
+  "marks": {
+   "Why does the heat of the sun provoke sneezing?": [
+    {
+     "x": 896,
+     "y": 108,
+     "w": 539,
+     "h": 34
+    },
+    {
+     "x": 12,
+     "y": 160,
+     "w": 146,
+     "h": 34
+    }
+   ]
+  }
+ },
+ "jerk-theories": {
+  "w": 1291,
+  "h": 94,
+  "source": "Wikipedia",
+  "marks": {
+   "None of the several theories": [
+    {
+     "x": 878,
+     "y": 4,
+     "w": 400,
+     "h": 34
+    }
+   ]
+  }
+ },
+ "hic-osborne": {
+  "w": 1367,
+  "h": 157,
+  "source": "Wikipedia",
+  "marks": {
+   "for 68 years": [
+    {
+     "x": 857,
+     "y": 15,
+     "w": 169,
+     "h": 34
+    }
+   ]
+  }
+ },
+ "hic-burp": {
+  "w": 1307,
+  "h": 94,
+  "source": "Wikipedia",
+  "marks": {
+   "milk consumption": [
+    {
+     "x": 917,
+     "y": 4,
+     "w": 247,
+     "h": 34
+    }
+   ]
+  }
+ },
+ "wrinkle-1935": {
+  "w": 994,
+  "h": 198,
+  "source": "Wikipedia",
+  "marks": {
+   "did not occur": [
+    {
+     "x": 211,
+     "y": 108,
+     "w": 183,
+     "h": 34
+    }
+   ]
+  }
+ }
+}
