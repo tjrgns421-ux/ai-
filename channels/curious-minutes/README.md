@@ -62,6 +62,17 @@ science mysteries, unsolved mysteries, mystery explained, science explained, arc
 | Tunguska, 1908 | best explanation (airburst) | huge visual event, no crater |
 | Fairy circles of Namibia | debated | striking aerials, two competing theories |
 
+## Topic selection: CCN check (from ep11, 2026-11-29)
+Source: Paddy Galloway's "CCN" idea (Core, Casual, New viewers), as summarized in a Korean explainer video the user shared.
+A topic must work for all three: Core (science-mystery fans), Casual (people who sometimes watch science), New (people with no interest in the niche).
+Before choosing a topic, after the outlier scan and autocomplete check, answer in writing:
+1. Core: is there a real, sourced mystery with a verdict? (solved / best guess / still unknown)
+2. Casual: is the subject already familiar (sky, ocean, Earth, space, body, animals) rather than a niche term?
+3. New: would someone who never watches science videos click the title alone? Read the title out loud with no context.
+If a topic is narrow (one event, one object), broaden the packaging: lead with the human-scale strange fact
+(e.g. "The Explosion That Flattened Millions of Trees", not "The Tunguska Event").
+Write the three answers in the episode's upload.md under "## 주제 선정 (CCN)".
+
 ## Channel keywords (2026-11-25, YouTube autocomplete, US/English)
 Method: type one head word (mysteries, mystery, unexplained, unsolved, mysterious, strange, weird, solved, "mysteries of", "unexplained things")
 into the search bar and keep the dropdown suggestions that match what we make.
