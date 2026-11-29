@@ -56,6 +56,7 @@ import { Cm09Full, CM09_FRAMES } from "./curious/Cm09";
 import { CmShort9, CMS9_FRAMES } from "./curious/CmShort9";
 import { CmEp10Thumb } from "./curious/Ep10Thumb";
 import { Cm10Full, CM10_FRAMES } from "./curious/Cm10";
+import { CmShort10, CMS10_FRAMES } from "./curious/CmShort10";
 import { Sn02Cover, Sn02Thumb } from "./sn02/Thumb";
 import { Bc01Short, BC01S_DURATION } from "./bc01/Short";
 import { Ci01Full, CI01_FRAMES } from "./ConfidenceInterval/ep01/Ep01";
@@ -145,6 +146,8 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="CmShort8b" component={CmShort8} defaultProps={{ n: 2 }} durationInFrames={CMS8_FRAMES[1]} fps={30} width={1080} height={1920} />
         <Composition id="CmShort9a" component={CmShort9} defaultProps={{ n: 1 }} durationInFrames={CMS9_FRAMES[0]} fps={30} width={1080} height={1920} />
         <Composition id="CmShort9b" component={CmShort9} defaultProps={{ n: 2 }} durationInFrames={CMS9_FRAMES[1]} fps={30} width={1080} height={1920} />
+        <Composition id="CmShort10a" component={CmShort10} defaultProps={{ n: 1 }} durationInFrames={CMS10_FRAMES[0]} fps={30} width={1080} height={1920} />
+        <Composition id="CmShort10b" component={CmShort10} defaultProps={{ n: 2 }} durationInFrames={CMS10_FRAMES[1]} fps={30} width={1080} height={1920} />
         <Composition id="CmEp02Thumb" component={CmEp02Thumb} durationInFrames={1} fps={30} width={1280} height={720} />
         <Composition id="Cm02Full" component={Cm02Full} durationInFrames={CM02_FRAMES} fps={30} width={1920} height={1080} />
         <Composition id="Cm02Test" component={Cm02Test} durationInFrames={40} fps={30} width={1920} height={1080} />
