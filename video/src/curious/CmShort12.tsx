@@ -69,7 +69,7 @@ const Land: React.FC<{ shot: ShotFn; children: (s: number) => React.ReactNode; n
   const lf = useCurrentFrame();
   if (bakeMode) {
     const s = 1.5;
-    return night ? <ProStage shot={shot(s)} width={1080} height={1920} dark room={false} sun={0.15} ao><Hdri intensity={0.25} />{children(s)}</ProStage> : <ProStage shot={shot(s)} width={1080} height={1920} bg="#10141E" ao>{children(s)}</ProStage>;
+    return night ? <ProStage shot={shot(s)} width={1080} height={1920} dark room={false} sun={0.15} ao><Hdri intensity={0.25} />{children(s)}</ProStage> : <ProStage shot={shot(s)} width={1080} height={1920} bg="#10141E" ao bloom={0}>{children(s)}</ProStage>;
   }
   const z = interpolate(lf, [0, 240], [1.03, 1.15], cl);
   return (

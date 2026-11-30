@@ -171,7 +171,7 @@ const Body: React.FC<{ shot: ShotFn; children: (s: number) => React.ReactNode; b
     <AbsoluteFill>
       {dark
         ? <ProStage shot={sh} dark room={false} sun={0.15} ao={bakeMode}><Hdri intensity={0.25} />{children(s)}</ProStage>
-        : <ProStage shot={sh} bg="#10141E" ao={bakeMode}>{children(s)}</ProStage>}
+        : <ProStage shot={sh} bg="#10141E" ao={bakeMode} bloom={0}>{children(s)}</ProStage>}
       {!bakeMode && <Badge text={badge} />}
     </AbsoluteFill>
   );
