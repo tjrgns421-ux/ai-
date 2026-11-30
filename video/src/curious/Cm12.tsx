@@ -1,4 +1,4 @@
-import React from "react";
+import React, { createContext, useContext } from "react";
 import { AbsoluteFill, Easing, Html5Audio, Img, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
 import * as THREE from "three";
 import { useFonts } from "../StyleFrames";
@@ -145,15 +145,34 @@ const vary = (shot: (s: number) => ShotB, s: number): ShotB => {
   return { ...b, pos: b.look.clone().add(off) };
 };
 type ShotFn = (s: number) => ShotB;
+const BakeCtx = createContext(false);
+const BAKED: React.ReactNode[] = [];
+/** Baked 3D shot: rendered once as a high-quality still (Cm12Bake), shown with a slow documentary-style zoom and pan. */
+const Baked: React.FC<{ i: number }> = ({ i }) => {
+  const lf = useCurrentFrame();
+  const dir = i % 4;
+  const z = interpolate(lf, [0, 240], [1.02, 1.12], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const dx = interpolate(lf, [0, 240], [0, dir === 0 ? -30 : dir === 1 ? 30 : 0], cl);
+  const dy = interpolate(lf, [0, 240], [0, dir === 2 ? -18 : dir === 3 ? 18 : 0], cl);
+  return (
+    <AbsoluteFill style={{ background: "#05070D", overflow: "hidden" }}>
+      <Img src={staticFile(`cm12/bake/${i}.png`)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", transform: `translate(${dx}px, ${dy}px) scale(${z})` }} />
+      <Badge text="ILLUSTRATION · 3D models: Poly Haven (CC0)" />
+    </AbsoluteFill>
+  );
+};
+const bake = (el: React.ReactNode) => { BAKED.push(el); return <Baked i={BAKED.length - 1} />; };
 const Body: React.FC<{ shot: ShotFn; children: (s: number) => React.ReactNode; badge?: string; still?: boolean; dark?: boolean }> = ({ shot, children, badge = "ILLUSTRATION · 3D models: Poly Haven (CC0)", still, dark = true }) => {
-  const s = useCurrentFrame() / FPS;
-  const sh = still ? shot(s) : vary(shot, s);
+  const bakeMode = useContext(BakeCtx);
+  const fr = useCurrentFrame();
+  const s = bakeMode ? 1.5 : fr / FPS;
+  const sh = still || bakeMode ? shot(s) : vary(shot, s);
   return (
     <AbsoluteFill>
       {dark
-        ? <ProStage shot={sh} dark room={false} sun={0.15}><Hdri intensity={0.25} />{children(s)}</ProStage>
-        : <ProStage shot={sh} bg="#10141E">{children(s)}</ProStage>}
-      <Badge text={badge} />
+        ? <ProStage shot={sh} dark room={false} sun={0.15} ao={bakeMode}><Hdri intensity={0.25} />{children(s)}</ProStage>
+        : <ProStage shot={sh} bg="#10141E" ao={bakeMode}>{children(s)}</ProStage>}
+      {!bakeMode && <Badge text={badge} />}
     </AbsoluteFill>
   );
 };
@@ -257,51 +276,51 @@ const roomShot = roomOrbit(0.7);
 const headShot: ShotFn = (s) => ({ pos: V(0.7 - s * 0.01, 1.15, 0.2), look: V(0, 0.75, -0.6), fov: 40 });
 const eyeShot: ShotFn = (s) => ({ pos: V(0.4 * Math.sin(s * 0.3), 0, 4.2), look: V(0, 0, 0), fov: 45 });
 const SCENES: [number, React.ReactNode][] = [
-  [0, <Body shot={headShot} still>{ROOM(EMPTY, 1)}</Body>],
-  [S(1), <Body shot={roomShot}>{ROOM((s) => <Presence t={s} />, 1)}</Body>],
-  [S(2), <Body shot={roomOrbit(1.6)}>{ROOM((s) => <Dreams t={s} />)}</Body>],
-  [S(3), <Body shot={roomOrbit(2.2)}>{ROOM((s) => <Mannequin t={s} position={[-1.05, 0, 1.5 - ((s * 0.2) % 1.3)]} rotation={Math.PI} />)}</Body>],
-  [S(4), <Body shot={headShot} still>{ROOM(EMPTY, 1)}</Body>],
-  [S(6), <Body shot={roomShot}>{ROOM((s) => <Presence t={s} />, 1)}</Body>],
+  [0, bake(<Body shot={headShot} still>{ROOM(EMPTY, 1)}</Body>)],
+  [S(1), bake(<Body shot={roomShot}>{ROOM((s) => <Presence t={s} />, 1)}</Body>)],
+  [S(2), bake(<Body shot={roomOrbit(1.6)}>{ROOM((s) => <Dreams t={s} />)}</Body>)],
+  [S(3), bake(<Body shot={roomOrbit(2.2)}>{ROOM((s) => <Mannequin t={s} position={[-1.05, 0, 1.5 - ((s * 0.2) % 1.3)]} rotation={Math.PI} />)}</Body>)],
+  [S(4), bake(<Body shot={headShot} still>{ROOM(EMPTY, 1)}</Body>)],
+  [S(6), bake(<Body shot={roomShot}>{ROOM((s) => <Presence t={s} />, 1)}</Body>)],
   [S(7), P("nightmare")],
   [S(8), <Percent lo={8} hi={50} label="8–50% of people, at least once (Wikipedia)" />],
   [S(10), <Hypnogram mark="rem" />],
-  [S(11), <Body shot={headShot} still>{ROOM(EMPTY, 1)}</Body>],
-  [S(12), <Body shot={roomOrbit(2.0)}>{ROOM((s) => <Presence t={s} o={0.6} />, 1)}</Body>],
+  [S(11), bake(<Body shot={headShot} still>{ROOM(EMPTY, 1)}</Body>)],
+  [S(12), bake(<Body shot={roomOrbit(2.0)}>{ROOM((s) => <Presence t={s} o={0.6} />, 1)}</Body>)],
   [S(13), P("nightmare", [1.3, 1.5], "60% 35%")],
-  [S(15), <Body shot={roomShot}>{ROOM((s) => <Presence t={s} />, 1)}</Body>],
-  [S(17), <Body shot={roomOrbit(0.4)}>{ROOM((s) => <Dreams t={s} />)}</Body>],
+  [S(15), bake(<Body shot={roomShot}>{ROOM((s) => <Presence t={s} />, 1)}</Body>)],
+  [S(17), bake(<Body shot={roomOrbit(0.4)}>{ROOM((s) => <Dreams t={s} />)}</Body>)],
   [S(18), P("sleeper")],
   [S(19), <Cards title="dream interpretation (Wikipedia)" items={["ancient Sumerians", "Babylonians, 3rd millennium BCE"]} />],
   [S(20), <Hypnogram mark="rem" />],
   [S(21), <Cards title="theories, none settled (Wikipedia)" items={["learning and memory", "processing hard experiences", "brain networks running on their own"]} />],
-  [S(24), <Body shot={roomOrbit(2.5)}>{ROOM((s) => <Dreams t={s} />)}</Body>],
-  [S(26), <Body shot={roomOrbit(1.2)}>{ROOM((s) => <Dreams t={s} />)}</Body>],
-  [S(28), <Body shot={headShot} still>{ROOM((s) => <Burst t={s} />, 1)}</Body>],
-  [S(31), <Body shot={roomOrbit(0.4)}>{ROOM((s) => <Burst t={s} period={2} />, 1)}</Body>],
+  [S(24), bake(<Body shot={roomOrbit(2.5)}>{ROOM((s) => <Dreams t={s} />)}</Body>)],
+  [S(26), bake(<Body shot={roomOrbit(1.2)}>{ROOM((s) => <Dreams t={s} />)}</Body>)],
+  [S(28), bake(<Body shot={headShot} still>{ROOM((s) => <Burst t={s} />, 1)}</Body>)],
+  [S(31), bake(<Body shot={roomOrbit(0.4)}>{ROOM((s) => <Burst t={s} period={2} />, 1)}</Body>)],
   [S(32), P("descartes", [1.1, 1.25], "50% 30%")],
   [S(33), <Cards title="names over time (Wikipedia)" items={["1876: \"sensory discharges\"", "1920: \"snapping of the brain\"", "1989: exploding head syndrome"]} />],
   [S(34), <Percent lo={10} hi={14} label="~10% of people · 14% of students in one study (Wikipedia)" />],
-  [S(36), <Body shot={headShot} still>{ROOM((s) => <Burst t={s} />, 1)}</Body>],
-  [S(39), <Body shot={roomOrbit(0.4)}>{ROOM((s) => <Mannequin t={s} position={[-1.05, 0, 1.5 - ((s * 0.2) % 1.3)]} rotation={Math.PI} />)}</Body>],
-  [S(42), <Body shot={() => ({ pos: V(0.4, 1.35, 3.2), look: V(-1.0, 1.0, 0.8), fov: 45 })} still>{ROOM((s) => <Mannequin t={s} position={[-1.05, 0, 1.5 - ((s * 0.2) % 1.3)]} rotation={Math.PI} />)}</Body>],
+  [S(36), bake(<Body shot={headShot} still>{ROOM((s) => <Burst t={s} />, 1)}</Body>)],
+  [S(39), bake(<Body shot={roomOrbit(0.4)}>{ROOM((s) => <Mannequin t={s} position={[-1.05, 0, 1.5 - ((s * 0.2) % 1.3)]} rotation={Math.PI} />)}</Body>)],
+  [S(42), bake(<Body shot={() => ({ pos: V(0.4, 1.35, 3.2), look: V(-1.0, 1.0, 0.8), fov: 45 })} still>{ROOM((s) => <Mannequin t={s} position={[-1.05, 0, 1.5 - ((s * 0.2) % 1.3)]} rotation={Math.PI} />)}</Body>)],
   [S(43), <Hypnogram mark="deep" />],
-  [S(45), <Body shot={roomOrbit(1.6)}>{ROOM((s) => <Mannequin t={s} position={[-1.05, 0, 1.5 - ((s * 0.2) % 1.3)]} rotation={Math.PI} />)}</Body>],
+  [S(45), bake(<Body shot={roomOrbit(1.6)}>{ROOM((s) => <Mannequin t={s} position={[-1.05, 0, 1.5 - ((s * 0.2) % 1.3)]} rotation={Math.PI} />)}</Body>)],
   [S(46), <Percent lo={2} hi={5} label="children ~5% · adults ~1.5% in a year (Wikipedia)" />],
-  [S(48), <Body shot={roomOrbit(2.6)}>{ROOM((s) => <Mannequin t={s} position={[-1.05, 0, 1.5 - ((s * 0.2) % 1.3)]} rotation={Math.PI} />)}</Body>],
-  [S(51), <Body shot={eyeShot} dark={false}>{(s) => <ProEye t={s} />}</Body>],
+  [S(48), bake(<Body shot={roomOrbit(2.6)}>{ROOM((s) => <Mannequin t={s} position={[-1.05, 0, 1.5 - ((s * 0.2) % 1.3)]} rotation={Math.PI} />)}</Body>)],
+  [S(51), bake(<Body shot={eyeShot} dark={false}>{(s) => <ProEye t={s} />}</Body>)],
   [S(52), <Percent lo={23} hi={55} label="55% had a lucid dream · ~23% of them regularly (Wikipedia)" />],
-  [S(53), <Body shot={headShot} still>{ROOM(EMPTY)}</Body>],
-  [S(54), <Body shot={eyeShot} dark={false}>{(s) => <ProEye t={s} />}</Body>],
+  [S(53), bake(<Body shot={headShot} still>{ROOM(EMPTY)}</Body>)],
+  [S(54), bake(<Body shot={eyeShot} dark={false}>{(s) => <ProEye t={s} />}</Body>)],
   [S(56), <EyeTrace />],
-  [S(58), <Body shot={eyeShot} dark={false}>{(s) => <ProEye t={s} />}</Body>],
-  [S(61), <Body shot={roomOrbit(2.8)}>{ROOM((s) => <Dreams t={s} />)}</Body>],
+  [S(58), bake(<Body shot={eyeShot} dark={false}>{(s) => <ProEye t={s} />}</Body>)],
+  [S(61), bake(<Body shot={roomOrbit(2.8)}>{ROOM((s) => <Dreams t={s} />)}</Body>)],
   [S(63), <Percent lo={0} hi={2} label="~2 dreams remembered per week, on average (Wikipedia)" />],
-  [S(64), <Body shot={headShot} still>{ROOM(EMPTY, 1)}</Body>],
+  [S(64), bake(<Body shot={headShot} still>{ROOM(EMPTY, 1)}</Body>)],
   [S(66), <Cards title="better dream recall (Wikipedia)" items={["vivid, intense, unusual dreams", "waking during or right after", "practice: it can be trained"]} />],
-  [S(68), <Body shot={roomOrbit(0.8)}>{ROOM((s) => <Dreams t={s} />)}</Body>],
-  [S(70), <Body shot={roomShot}>{ROOM((s) => <Dreams t={s} />)}</Body>],
-  [S(77), <Body shot={roomOrbit(1.0)}>{ROOM((s) => <Mannequin t={s} position={[-1.05, 0, 1.5 - ((s * 0.2) % 1.3)]} rotation={Math.PI} />)}</Body>],
+  [S(68), bake(<Body shot={roomOrbit(0.8)}>{ROOM((s) => <Dreams t={s} />)}</Body>)],
+  [S(70), bake(<Body shot={roomShot}>{ROOM((s) => <Dreams t={s} />)}</Body>)],
+  [S(77), bake(<Body shot={roomOrbit(1.0)}>{ROOM((s) => <Mannequin t={s} position={[-1.05, 0, 1.5 - ((s * 0.2) % 1.3)]} rotation={Math.PI} />)}</Body>)],
 ];
 const OVER: [number, number, React.ReactNode][] = [
   [S(0), S(1), <Line text="Awake, but can't move?" size={76} y={120} />],
@@ -375,4 +394,10 @@ export const Cm12Full: React.FC = () => {
       <div style={{ position: "absolute", right: 40, bottom: 130, fontFamily: "Pretendard", fontWeight: 900, fontSize: 22, color: INK, background: "rgba(255,255,255,0.85)", padding: "5px 12px", borderRadius: 8 }}>CURIOUS MINUTES</div>
     </AbsoluteFill>
   );
+};
+
+export const CM12_BAKE_COUNT = BAKED.length;
+export const Cm12Bake: React.FC = () => {
+  const f = useCurrentFrame();
+  return <BakeCtx.Provider value>{BAKED[f]}</BakeCtx.Provider>;
 };

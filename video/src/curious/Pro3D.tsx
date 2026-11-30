@@ -49,7 +49,7 @@ const FX: React.FC<{ sh: ShotX; bg: string; env: number; bloom: number; ao: bool
       g.updateGtaoMaterial({ radius: 0.6, distanceExponent: 1.5, thickness: 1.5, scale: 1.2 });
       comp.addPass(g);
     }
-    if (bloom > 0) comp.addPass(new UnrealBloomPass(new THREE.Vector2(width, height), bloom, 0.6, 0.92));
+    if (bloom > 0) comp.addPass(new UnrealBloomPass(new THREE.Vector2(width / 2, height / 2), bloom, 0.6, 0.92));
     comp.addPass(new OutputPass());
     return comp;
   }, [gl, scene, camera, width, height, bloom, ao]);
@@ -67,11 +67,11 @@ const FX: React.FC<{ sh: ShotX; bg: string; env: number; bloom: number; ao: bool
 };
 
 /** Drop-in stage with the pro look. `dark` = night scene. */
-export const ProStage: React.FC<{ shot: ShotX; children?: React.ReactNode; width?: number; height?: number; bg?: string; dark?: boolean; bloom?: number; ao?: boolean; room?: boolean; sun?: number }> = ({ shot, children, width = 1920, height = 1080, bg = "#1B2433", dark, bloom = 0.5, ao = true, room = true, sun }) => (
+export const ProStage: React.FC<{ shot: ShotX; children?: React.ReactNode; width?: number; height?: number; bg?: string; dark?: boolean; bloom?: number; ao?: boolean; room?: boolean; sun?: number }> = ({ shot, children, width = 1920, height = 1080, bg = "#1B2433", dark, bloom = 0.5, ao = false, room = true, sun }) => (
   <ThreeCanvas width={width} height={height} gl={{ antialias: true }} camera={{ fov: shot.fov ?? 40, near: 0.05, far: 500 }}>
     <FX sh={shot} bg={dark ? "#05070D" : bg} env={dark ? 0.18 : 0.8} bloom={bloom} ao={ao} width={width} height={height} room={room} />
     <hemisphereLight args={["#DDE8FF", "#201820", dark ? 0.12 : 0.5]} />
-    <directionalLight position={[4, 7, 5]} intensity={sun ?? (dark ? 0.5 : 2.4)} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-radius={6}
+    <directionalLight position={[4, 7, 5]} intensity={sun ?? (dark ? 0.5 : 2.4)} castShadow={!dark} shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-radius={6}
       shadow-camera-left={-8} shadow-camera-right={8} shadow-camera-top={8} shadow-camera-bottom={-8} />
     {children}
   </ThreeCanvas>

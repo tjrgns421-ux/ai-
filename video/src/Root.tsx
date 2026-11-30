@@ -61,8 +61,8 @@ import { CmEp11Thumb } from "./curious/Ep11Thumb";
 import { Cm11Full, CM11_FRAMES } from "./curious/Cm11";
 import { CmShort11, CMS11_FRAMES } from "./curious/CmShort11";
 import { CmEp12Thumb } from "./curious/Ep12Thumb";
-import { Cm12Full, CM12_FRAMES } from "./curious/Cm12";
-import { CmShort12, CMS12_FRAMES } from "./curious/CmShort12";
+import { Cm12Bake, Cm12Full, CM12_BAKE_COUNT, CM12_FRAMES } from "./curious/Cm12";
+import { CmShort12, CmShort12Bake, CMS12_BAKE_COUNT, CMS12_FRAMES } from "./curious/CmShort12";
 import { Sn02Cover, Sn02Thumb } from "./sn02/Thumb";
 import { Bc01Short, BC01S_DURATION } from "./bc01/Short";
 import { Ci01Full, CI01_FRAMES } from "./ConfidenceInterval/ep01/Ep01";
@@ -136,6 +136,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="Cm10Full" component={Cm10Full} durationInFrames={CM10_FRAMES} fps={30} width={1920} height={1080} />
         <Composition id="Cm11Full" component={Cm11Full} durationInFrames={CM11_FRAMES} fps={30} width={1920} height={1080} />
         <Composition id="Cm12Full" component={Cm12Full} durationInFrames={CM12_FRAMES} fps={30} width={1920} height={1080} />
+        <Composition id="Cm12Bake" component={Cm12Bake} durationInFrames={CM12_BAKE_COUNT} fps={30} width={1920} height={1080} />
         <Composition id="Cm04Test" component={Cm04Test} durationInFrames={40} fps={30} width={1920} height={1080} />
         <Composition id="CmEp03Thumb" component={CmEp03Thumb} durationInFrames={1} fps={30} width={1280} height={720} />
         <Composition id="Cm03Full" component={Cm03Full} durationInFrames={CM03_FRAMES} fps={30} width={1920} height={1080} />
@@ -162,6 +163,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="CmShort11b" component={CmShort11} defaultProps={{ n: 2 }} durationInFrames={CMS11_FRAMES[1]} fps={30} width={1080} height={1920} />
         <Composition id="CmShort12a" component={CmShort12} defaultProps={{ n: 1 }} durationInFrames={CMS12_FRAMES[0]} fps={30} width={1080} height={1920} />
         <Composition id="CmShort12b" component={CmShort12} defaultProps={{ n: 2 }} durationInFrames={CMS12_FRAMES[1]} fps={30} width={1080} height={1920} />
+        <Composition id="CmShort12Bake" component={CmShort12Bake} durationInFrames={CMS12_BAKE_COUNT} fps={30} width={1080} height={1920} />
         <Composition id="CmEp02Thumb" component={CmEp02Thumb} durationInFrames={1} fps={30} width={1280} height={720} />
         <Composition id="Cm02Full" component={Cm02Full} durationInFrames={CM02_FRAMES} fps={30} width={1920} height={1080} />
         <Composition id="Cm02Test" component={Cm02Test} durationInFrames={40} fps={30} width={1920} height={1080} />

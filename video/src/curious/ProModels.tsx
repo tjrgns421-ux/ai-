@@ -23,7 +23,9 @@ export const Model: React.FC<{ id: string; position?: [number, number, number]; 
   }, [id, h]);
   useEffect(() => {
     if (!obj) return;
-    requestAnimationFrame(() => { advance(performance.now()); requestAnimationFrame(() => continueRender(h)); });
+    advance(performance.now());
+    const id2 = setTimeout(() => continueRender(h), 0);
+    return () => clearTimeout(id2);
   }, [obj, h, advance]);
   return obj ? <primitive object={obj} position={position} rotation={rotation} scale={scale} /> : null;
 };
@@ -89,7 +91,7 @@ export const RealBedroom: React.FC<{ t: number; children?: React.ReactNode; awak
       <Model id="potted_plant_01" position={[-1.75, 0, -0.9]} />
       <Model id="hanging_picture_frame_01" position={[-0.9, 1.65, -1.33]} scale={0.8} />
       <Model id="ArmChair_01" position={[1.95, 0, 1.7]} rotation={[0, -2.5, 0]} />
-      <pointLight position={[-1.12, 0.86, -0.88]} intensity={lamp * 1.6} distance={4} decay={1.6} color="#FFC77A" castShadow shadow-mapSize={[512, 512]} />
+      <pointLight position={[-1.12, 0.86, -0.88]} intensity={lamp * 1.6} distance={4} decay={1.6} color="#FFC77A" />
       {sleeper && (
         <group position={[0, 0.53, 0]}>
           <mesh geometry={g.pillow} position={[0, 0.06, -0.72]} rotation={[0.1, 0, 0]}><meshPhysicalMaterial color="#D8DAE2" roughness={0.9} sheen={0.6} sheenColor="#FFFFFF" /></mesh>
