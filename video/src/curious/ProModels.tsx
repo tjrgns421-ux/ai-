@@ -88,7 +88,7 @@ export const RealBedroom: React.FC<{ t: number; children?: React.ReactNode; awak
       <Model id="book_encyclopedia_set_01" position={[-1.22, 0.7, -0.62]} rotation={[0, Math.PI / 2, 0]} />
       <Model id="potted_plant_01" position={[-1.75, 0, -0.9]} />
       <Model id="hanging_picture_frame_01" position={[-0.9, 1.65, -1.33]} scale={0.8} />
-      <Model id="ArmChair_01" position={[1.7, 0, 0.6]} rotation={[0, -2.3, 0]} />
+      <Model id="ArmChair_01" position={[1.95, 0, 1.7]} rotation={[0, -2.5, 0]} />
       <pointLight position={[-1.12, 0.86, -0.88]} intensity={lamp * 1.6} distance={4} decay={1.6} color="#FFC77A" castShadow shadow-mapSize={[512, 512]} />
       {sleeper && (
         <group position={[0, 0.53, 0]}>
@@ -98,11 +98,10 @@ export const RealBedroom: React.FC<{ t: number; children?: React.ReactNode; awak
             <mesh position={[0, 0.03, -0.05]} scale={[0.3, 0.09, 0.62]}><sphereGeometry args={[1, 40, 24]} /><meshPhysicalMaterial color="#35508A" roughness={0.85} sheen={1} sheenColor="#8AA4E0" /></mesh>
           </group>
           <group position={[0, 0.16, -0.6]} rotation={[-1.25, 0, 0]}>
-            <mesh scale={[0.095, 0.115, 0.105]}><sphereGeometry args={[1, 48, 36]} /><meshPhysicalMaterial color={SKIN} roughness={0.5} sheen={0.5} sheenColor="#FFC4AA" /></mesh>
-            <mesh position={[0, 0.025, -0.02]} scale={[0.102, 0.1, 0.1]}><sphereGeometry args={[1, 40, 30, 0, Math.PI * 2, 0, Math.PI / 1.85]} /><meshStandardMaterial color="#2A1A14" roughness={0.55} /></mesh>
-            <mesh position={[0, -0.005, 0.104]} scale={[0.014, 0.024, 0.02]}><sphereGeometry args={[1, 16, 12]} /><meshPhysicalMaterial color="#D2967A" roughness={0.5} /></mesh>
+            <mesh scale={[0.095, 0.12, 0.105]}><sphereGeometry args={[1, 48, 36]} /><meshPhysicalMaterial color="#D9C7B0" roughness={0.35} clearcoat={0.6} clearcoatRoughness={0.3} /></mesh>
+            <mesh position={[0, -0.005, 0.104]} scale={[0.014, 0.024, 0.02]}><sphereGeometry args={[1, 16, 12]} /><meshPhysicalMaterial color="#D9C7B0" roughness={0.35} clearcoat={0.6} /></mesh>
             {[-1, 1].map((s) => awake > 0.5
-              ? <group key={s} position={[s * 0.035, 0.02, 0.088]}><mesh><sphereGeometry args={[0.014, 16, 12]} /><meshPhysicalMaterial color="#FFFFFF" clearcoat={1} roughness={0.05} /></mesh><mesh position={[0, 0, 0.011]}><sphereGeometry args={[0.0065, 12, 10]} /><meshBasicMaterial color="#14151B" /></mesh></group>
+              ? <group key={s} position={[s * 0.035, 0.02, 0.088]}><mesh><sphereGeometry args={[0.014, 16, 12]} /><meshPhysicalMaterial color="#D9C7B0" clearcoat={0.6} roughness={0.35} /></mesh><mesh position={[0, 0, 0.006]}><sphereGeometry args={[0.009, 12, 10]} /><meshPhysicalMaterial color="#2A2228" roughness={0.2} clearcoat={1} /></mesh></group>
               : <mesh key={s} position={[s * 0.035, 0.02, 0.094]} rotation={[0, 0, s * 0.12]}><boxGeometry args={[0.026, 0.003, 0.004]} /><meshBasicMaterial color="#3A2018" /></mesh>)}
           </group>
         </group>

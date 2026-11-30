@@ -207,7 +207,7 @@ const Scoreboard: React.FC = () => {
 const Hypnogram: React.FC<{ mark?: "rem" | "deep" }> = ({ mark }) => {
   const lf = useCurrentFrame();
   const lvl = [0, 1, 2, 3, 3, 2, 1, -1, 1, 2, 3, 2, 1, -1, -1, 1, 2, 2, 1, -1, -1, -1, 1, 1, -1, -1, -1, 0];
-  const y = (v: number) => (v < 0 ? 330 : 330 + v * 120);
+  const y = (v: number) => (v < 0 ? 280 : 360 + v * 110);
   const k = interpolate(lf, [0, 45], [0, 1], cl);
   const n = Math.max(2, Math.round(lvl.length * k));
   const pts = lvl.slice(0, n).map((v, i) => `${260 + i * 52},${y(v)}`).join(" ");
@@ -260,7 +260,7 @@ const SCENES: [number, React.ReactNode][] = [
   [0, <Body shot={headShot} still>{ROOM(EMPTY, 1)}</Body>],
   [S(1), <Body shot={roomShot}>{ROOM((s) => <Presence t={s} />, 1)}</Body>],
   [S(2), <Body shot={roomOrbit(1.6)}>{ROOM((s) => <Dreams t={s} />)}</Body>],
-  [S(3), <Body shot={roomOrbit(2.2)}>{ROOM((s) => <Mannequin t={s} position={[-0.7 + ((s * 0.22) % 1.8), 0, 1.35]} rotation={Math.PI / 2} />)}</Body>],
+  [S(3), <Body shot={roomOrbit(2.2)}>{ROOM((s) => <Mannequin t={s} position={[-1.05, 0, 1.5 - ((s * 0.2) % 1.3)]} rotation={Math.PI} />)}</Body>],
   [S(4), <Body shot={headShot} still>{ROOM(EMPTY, 1)}</Body>],
   [S(6), <Body shot={roomShot}>{ROOM((s) => <Presence t={s} />, 1)}</Body>],
   [S(7), P("nightmare")],
@@ -283,12 +283,12 @@ const SCENES: [number, React.ReactNode][] = [
   [S(33), <Cards title="names over time (Wikipedia)" items={["1876: \"sensory discharges\"", "1920: \"snapping of the brain\"", "1989: exploding head syndrome"]} />],
   [S(34), <Percent lo={10} hi={14} label="~10% of people · 14% of students in one study (Wikipedia)" />],
   [S(36), <Body shot={headShot} still>{ROOM((s) => <Burst t={s} />, 1)}</Body>],
-  [S(39), <Body shot={roomOrbit(0.4)}>{ROOM((s) => <Mannequin t={s} position={[-0.7 + ((s * 0.22) % 1.8), 0, 1.35]} rotation={Math.PI / 2} />)}</Body>],
-  [S(42), <Body shot={() => ({ pos: V(1.9, 1.25, 3.0), look: V(0.2, 0.9, 1.3), fov: 45 })} still>{ROOM((s) => <Mannequin t={s} position={[-0.7 + ((s * 0.22) % 1.8), 0, 1.35]} rotation={Math.PI / 2} />)}</Body>],
+  [S(39), <Body shot={roomOrbit(0.4)}>{ROOM((s) => <Mannequin t={s} position={[-1.05, 0, 1.5 - ((s * 0.2) % 1.3)]} rotation={Math.PI} />)}</Body>],
+  [S(42), <Body shot={() => ({ pos: V(0.4, 1.35, 3.2), look: V(-1.0, 1.0, 0.8), fov: 45 })} still>{ROOM((s) => <Mannequin t={s} position={[-1.05, 0, 1.5 - ((s * 0.2) % 1.3)]} rotation={Math.PI} />)}</Body>],
   [S(43), <Hypnogram mark="deep" />],
-  [S(45), <Body shot={roomOrbit(1.6)}>{ROOM((s) => <Mannequin t={s} position={[-0.7 + ((s * 0.22) % 1.8), 0, 1.35]} rotation={Math.PI / 2} />)}</Body>],
+  [S(45), <Body shot={roomOrbit(1.6)}>{ROOM((s) => <Mannequin t={s} position={[-1.05, 0, 1.5 - ((s * 0.2) % 1.3)]} rotation={Math.PI} />)}</Body>],
   [S(46), <Percent lo={2} hi={5} label="children ~5% · adults ~1.5% in a year (Wikipedia)" />],
-  [S(48), <Body shot={roomOrbit(2.6)}>{ROOM((s) => <Mannequin t={s} position={[-0.7 + ((s * 0.22) % 1.8), 0, 1.35]} rotation={Math.PI / 2} />)}</Body>],
+  [S(48), <Body shot={roomOrbit(2.6)}>{ROOM((s) => <Mannequin t={s} position={[-1.05, 0, 1.5 - ((s * 0.2) % 1.3)]} rotation={Math.PI} />)}</Body>],
   [S(51), <Body shot={eyeShot} dark={false}>{(s) => <ProEye t={s} />}</Body>],
   [S(52), <Percent lo={23} hi={55} label="55% had a lucid dream · ~23% of them regularly (Wikipedia)" />],
   [S(53), <Body shot={headShot} still>{ROOM(EMPTY)}</Body>],
@@ -301,7 +301,7 @@ const SCENES: [number, React.ReactNode][] = [
   [S(66), <Cards title="better dream recall (Wikipedia)" items={["vivid, intense, unusual dreams", "waking during or right after", "practice: it can be trained"]} />],
   [S(68), <Body shot={roomOrbit(0.8)}>{ROOM((s) => <Dreams t={s} />)}</Body>],
   [S(70), <Body shot={roomShot}>{ROOM((s) => <Dreams t={s} />)}</Body>],
-  [S(77), <Body shot={roomOrbit(1.0)}>{ROOM((s) => <Mannequin t={s} position={[-0.7 + ((s * 0.22) % 1.8), 0, 1.35]} rotation={Math.PI / 2} />)}</Body>],
+  [S(77), <Body shot={roomOrbit(1.0)}>{ROOM((s) => <Mannequin t={s} position={[-1.05, 0, 1.5 - ((s * 0.2) % 1.3)]} rotation={Math.PI} />)}</Body>],
 ];
 const OVER: [number, number, React.ReactNode][] = [
   [S(0), S(1), <Line text="Awake, but can't move?" size={76} y={120} />],
