@@ -13,7 +13,7 @@ Sleep paralysis: you wake up aware but can't move or speak, and some people sens
 
 Five more weird things your body does while you sleep are in the full video on the channel.
 
-Image: The Nightmare, Henry Fuseli, 1781 (public domain). 3D scenes are illustrations. Not medical advice.
+Image: The Nightmare, Henry Fuseli, 1781; photo by Tulip Hysteria (CC BY 2.5, Wikimedia Commons). 3D scenes are illustrations. Not medical advice.
 Source: Wikipedia, "Sleep paralysis"
 
 #sleep #body #science

@@ -241,7 +241,9 @@ const EyeTrace: React.FC = () => {
 
 // ---------------- the edit ----------------
 export const CRED: Record<string, string> = {
-  nightmare: "The Nightmare, Henry Fuseli, 1781 · public domain (Wikimedia Commons)",
+  nightmare: "The Nightmare, Henry Fuseli, 1781 · photo: Tulip Hysteria, CC BY 2.5 (Wikimedia Commons)",
+  descartes: "René Descartes, after Frans Hals · public domain (Wikimedia Commons)",
+  sleeper: "Sleeping Woman, Francisco Goya · public domain (Wikimedia Commons)",
 };
 const P = (k: string, zoom?: [number, number], origin?: string) => <Photo src={`${k}.jpg`} credit={CRED[k] ?? k} fit="cover" zoom={zoom} origin={origin} />;
 const ROOM = (kids: (s: number) => React.ReactNode, awake = 0) => (s: number) => <Bedroom t={s} awake={awake}>{kids(s)}</Bedroom>;
@@ -264,6 +266,7 @@ const SCENES: [number, React.ReactNode][] = [
   [S(13), P("nightmare", [1.3, 1.5], "60% 35%")],
   [S(15), <Body shot={roomShot}>{ROOM((s) => <Shadow t={s} />, 1)}</Body>],
   [S(17), <Body shot={orbit(7, 4, [0, 1, -1], 0.4, 0.06)}>{ROOM((s) => <DreamBubbles t={s} />)}</Body>],
+  [S(18), P("sleeper")],
   [S(19), <Cards title="dream interpretation (Wikipedia)" items={["ancient Sumerians", "Babylonians, 3rd millennium BCE"]} />],
   [S(20), <Hypnogram mark="rem" />],
   [S(21), <Cards title="theories, none settled (Wikipedia)" items={["learning and memory", "processing hard experiences", "brain networks running on their own"]} />],
@@ -271,7 +274,8 @@ const SCENES: [number, React.ReactNode][] = [
   [S(26), <Body shot={orbit(7, 4, [0, 1, -1], 1.2, 0.06)}>{ROOM((s) => <DreamBubbles t={s} />)}</Body>],
   [S(28), <Body shot={headShot} still>{ROOM((s) => <Bang t={s} />, 1)}</Body>],
   [S(31), <Body shot={orbit(6, 3, [0, 0.5, -1.5], 0.4, 0.06)}>{ROOM((s) => <Bang t={s} period={2} />, 1)}</Body>],
-  [S(32), <Cards title="names over time (Wikipedia)" items={["1876: \"sensory discharges\"", "1920: \"snapping of the brain\"", "1989: exploding head syndrome"]} />],
+  [S(32), P("descartes", [1.1, 1.25], "50% 30%")],
+  [S(33), <Cards title="names over time (Wikipedia)" items={["1876: \"sensory discharges\"", "1920: \"snapping of the brain\"", "1989: exploding head syndrome"]} />],
   [S(34), <Percent lo={10} hi={14} label="~10% of people · 14% of students in one study (Wikipedia)" />],
   [S(36), <Body shot={headShot} still>{ROOM((s) => <Bang t={s} />, 1)}</Body>],
   [S(39), <Body shot={orbit(8, 3, [0, 1, 0], 0.4, 0.06)}>{ROOM((s) => <Walker t={s} />)}</Body>],
