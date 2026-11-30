@@ -6,8 +6,9 @@ import { makeTimeline } from "../sn02/engine";
 import words from "../../public/cm12/narration.words.json";
 import LINES from "../../public/cm12/lines.json";
 import CAPS from "../../public/cm12/caps/captures.json";
-import { BodyStage, ShotB } from "./Body3D";
-import { Bang, Bedroom, DreamBubbles, Shadow, SignalEye, Walker } from "./Sleep3D";
+import { ProStage, ShotX as ShotB } from "./Pro3D";
+import { Hdri, RealBedroom } from "./ProModels";
+import { Burst, Dreams, Mannequin, Presence, ProEye } from "./ProSleep";
 
 // Curious Minutes ep12 "6 Weird Things Your Body Does While You Sleep" — list format, a verdict after each.
 const FPS = 30;
@@ -144,11 +145,14 @@ const vary = (shot: (s: number) => ShotB, s: number): ShotB => {
   return { ...b, pos: b.look.clone().add(off) };
 };
 type ShotFn = (s: number) => ShotB;
-const Body: React.FC<{ shot: ShotFn; children: (s: number) => React.ReactNode; badge?: string; still?: boolean; dark?: boolean }> = ({ shot, children, badge = "ILLUSTRATION · simplified", still, dark = true }) => {
+const Body: React.FC<{ shot: ShotFn; children: (s: number) => React.ReactNode; badge?: string; still?: boolean; dark?: boolean }> = ({ shot, children, badge = "ILLUSTRATION · 3D models: Poly Haven (CC0)", still, dark = true }) => {
   const s = useCurrentFrame() / FPS;
+  const sh = still ? shot(s) : vary(shot, s);
   return (
     <AbsoluteFill>
-      <BodyStage shot={still ? shot(s) : vary(shot, s)} dark={dark}>{children(s)}</BodyStage>
+      {dark
+        ? <ProStage shot={sh} dark room={false} sun={0.15}><Hdri intensity={0.25} />{children(s)}</ProStage>
+        : <ProStage shot={sh} bg="#10141E">{children(s)}</ProStage>}
       <Badge text={badge} />
     </AbsoluteFill>
   );
@@ -246,57 +250,58 @@ export const CRED: Record<string, string> = {
   sleeper: "Sleeping Woman, Francisco Goya · public domain (Wikimedia Commons)",
 };
 const P = (k: string, zoom?: [number, number], origin?: string) => <Photo src={`${k}.jpg`} credit={CRED[k] ?? k} fit="cover" zoom={zoom} origin={origin} />;
-const ROOM = (kids: (s: number) => React.ReactNode, awake = 0) => (s: number) => <Bedroom t={s} awake={awake}>{kids(s)}</Bedroom>;
+const ROOM = (kids: (s: number) => React.ReactNode, awake = 0) => (s: number) => <RealBedroom t={s} awake={awake}>{kids(s)}</RealBedroom>;
+const roomOrbit = (a0: number, r = 3.4, h = 1.1): ShotFn => orbit(r, h, [0, 0.6, -0.2], 0.25 + (a0 % 1.0), 0.04, 45);
 const EMPTY = () => null;
-const roomShot = orbit(7.5, 3.5, [0, 0.5, -0.5], 0.7, 0.06);
-const headShot: ShotFn = (s) => ({ pos: V(2.6 - s * 0.05, 2.2, 2.6), look: V(0, 0.6, -1.8), fov: 45 });
+const roomShot = roomOrbit(0.7);
+const headShot: ShotFn = (s) => ({ pos: V(0.7 - s * 0.01, 1.15, 0.2), look: V(0, 0.75, -0.6), fov: 40 });
 const eyeShot: ShotFn = (s) => ({ pos: V(0.4 * Math.sin(s * 0.3), 0, 4.2), look: V(0, 0, 0), fov: 45 });
 const SCENES: [number, React.ReactNode][] = [
   [0, <Body shot={headShot} still>{ROOM(EMPTY, 1)}</Body>],
-  [S(1), <Body shot={roomShot}>{ROOM((s) => <Shadow t={s} />, 1)}</Body>],
-  [S(2), <Body shot={orbit(7, 4, [0, 1, -1], 1.6, 0.06)}>{ROOM((s) => <DreamBubbles t={s} />)}</Body>],
-  [S(3), <Body shot={orbit(8, 3, [0, 1, 0], 2.2, 0.06)}>{ROOM((s) => <Walker t={s} />)}</Body>],
+  [S(1), <Body shot={roomShot}>{ROOM((s) => <Presence t={s} />, 1)}</Body>],
+  [S(2), <Body shot={roomOrbit(1.6)}>{ROOM((s) => <Dreams t={s} />)}</Body>],
+  [S(3), <Body shot={roomOrbit(2.2)}>{ROOM((s) => <Mannequin t={s} position={[-0.7 + ((s * 0.22) % 1.8), 0, 1.35]} rotation={Math.PI / 2} />)}</Body>],
   [S(4), <Body shot={headShot} still>{ROOM(EMPTY, 1)}</Body>],
-  [S(6), <Body shot={roomShot}>{ROOM((s) => <Shadow t={s} />, 1)}</Body>],
+  [S(6), <Body shot={roomShot}>{ROOM((s) => <Presence t={s} />, 1)}</Body>],
   [S(7), P("nightmare")],
   [S(8), <Percent lo={8} hi={50} label="8–50% of people, at least once (Wikipedia)" />],
   [S(10), <Hypnogram mark="rem" />],
   [S(11), <Body shot={headShot} still>{ROOM(EMPTY, 1)}</Body>],
-  [S(12), <Body shot={orbit(6, 3, [0, 0.5, -1], 2.0, 0.06)}>{ROOM((s) => <Shadow t={s} o={0.6} />, 1)}</Body>],
+  [S(12), <Body shot={roomOrbit(2.0)}>{ROOM((s) => <Presence t={s} o={0.6} />, 1)}</Body>],
   [S(13), P("nightmare", [1.3, 1.5], "60% 35%")],
-  [S(15), <Body shot={roomShot}>{ROOM((s) => <Shadow t={s} />, 1)}</Body>],
-  [S(17), <Body shot={orbit(7, 4, [0, 1, -1], 0.4, 0.06)}>{ROOM((s) => <DreamBubbles t={s} />)}</Body>],
+  [S(15), <Body shot={roomShot}>{ROOM((s) => <Presence t={s} />, 1)}</Body>],
+  [S(17), <Body shot={roomOrbit(0.4)}>{ROOM((s) => <Dreams t={s} />)}</Body>],
   [S(18), P("sleeper")],
   [S(19), <Cards title="dream interpretation (Wikipedia)" items={["ancient Sumerians", "Babylonians, 3rd millennium BCE"]} />],
   [S(20), <Hypnogram mark="rem" />],
   [S(21), <Cards title="theories, none settled (Wikipedia)" items={["learning and memory", "processing hard experiences", "brain networks running on their own"]} />],
-  [S(24), <Body shot={orbit(6, 3, [0, 1.5, -1.5], 2.5, 0.06)}>{ROOM((s) => <DreamBubbles t={s} />)}</Body>],
-  [S(26), <Body shot={orbit(7, 4, [0, 1, -1], 1.2, 0.06)}>{ROOM((s) => <DreamBubbles t={s} />)}</Body>],
-  [S(28), <Body shot={headShot} still>{ROOM((s) => <Bang t={s} />, 1)}</Body>],
-  [S(31), <Body shot={orbit(6, 3, [0, 0.5, -1.5], 0.4, 0.06)}>{ROOM((s) => <Bang t={s} period={2} />, 1)}</Body>],
+  [S(24), <Body shot={roomOrbit(2.5)}>{ROOM((s) => <Dreams t={s} />)}</Body>],
+  [S(26), <Body shot={roomOrbit(1.2)}>{ROOM((s) => <Dreams t={s} />)}</Body>],
+  [S(28), <Body shot={headShot} still>{ROOM((s) => <Burst t={s} />, 1)}</Body>],
+  [S(31), <Body shot={roomOrbit(0.4)}>{ROOM((s) => <Burst t={s} period={2} />, 1)}</Body>],
   [S(32), P("descartes", [1.1, 1.25], "50% 30%")],
   [S(33), <Cards title="names over time (Wikipedia)" items={["1876: \"sensory discharges\"", "1920: \"snapping of the brain\"", "1989: exploding head syndrome"]} />],
   [S(34), <Percent lo={10} hi={14} label="~10% of people · 14% of students in one study (Wikipedia)" />],
-  [S(36), <Body shot={headShot} still>{ROOM((s) => <Bang t={s} />, 1)}</Body>],
-  [S(39), <Body shot={orbit(8, 3, [0, 1, 0], 0.4, 0.06)}>{ROOM((s) => <Walker t={s} />)}</Body>],
-  [S(42), <Body shot={(s) => ({ pos: V(5.5, 2.4, 3.5), look: V(3.2, 1.2, -0.5), fov: 45 })} still>{ROOM((s) => <Walker t={s} />)}</Body>],
+  [S(36), <Body shot={headShot} still>{ROOM((s) => <Burst t={s} />, 1)}</Body>],
+  [S(39), <Body shot={roomOrbit(0.4)}>{ROOM((s) => <Mannequin t={s} position={[-0.7 + ((s * 0.22) % 1.8), 0, 1.35]} rotation={Math.PI / 2} />)}</Body>],
+  [S(42), <Body shot={() => ({ pos: V(1.9, 1.25, 3.0), look: V(0.2, 0.9, 1.3), fov: 45 })} still>{ROOM((s) => <Mannequin t={s} position={[-0.7 + ((s * 0.22) % 1.8), 0, 1.35]} rotation={Math.PI / 2} />)}</Body>],
   [S(43), <Hypnogram mark="deep" />],
-  [S(45), <Body shot={orbit(8, 3, [0, 1, 0], 1.6, 0.06)}>{ROOM((s) => <Walker t={s} />)}</Body>],
+  [S(45), <Body shot={roomOrbit(1.6)}>{ROOM((s) => <Mannequin t={s} position={[-0.7 + ((s * 0.22) % 1.8), 0, 1.35]} rotation={Math.PI / 2} />)}</Body>],
   [S(46), <Percent lo={2} hi={5} label="children ~5% · adults ~1.5% in a year (Wikipedia)" />],
-  [S(48), <Body shot={orbit(8, 3, [0, 1, 0], 2.6, 0.06)}>{ROOM((s) => <Walker t={s} />)}</Body>],
-  [S(51), <Body shot={eyeShot} dark={false}>{(s) => <SignalEye t={s} />}</Body>],
+  [S(48), <Body shot={roomOrbit(2.6)}>{ROOM((s) => <Mannequin t={s} position={[-0.7 + ((s * 0.22) % 1.8), 0, 1.35]} rotation={Math.PI / 2} />)}</Body>],
+  [S(51), <Body shot={eyeShot} dark={false}>{(s) => <ProEye t={s} />}</Body>],
   [S(52), <Percent lo={23} hi={55} label="55% had a lucid dream · ~23% of them regularly (Wikipedia)" />],
   [S(53), <Body shot={headShot} still>{ROOM(EMPTY)}</Body>],
-  [S(54), <Body shot={eyeShot} dark={false}>{(s) => <SignalEye t={s} />}</Body>],
+  [S(54), <Body shot={eyeShot} dark={false}>{(s) => <ProEye t={s} />}</Body>],
   [S(56), <EyeTrace />],
-  [S(58), <Body shot={eyeShot} dark={false}>{(s) => <SignalEye t={s} />}</Body>],
-  [S(61), <Body shot={orbit(7, 4, [0, 1, -1], 2.8, 0.06)}>{ROOM((s) => <DreamBubbles t={s} />)}</Body>],
+  [S(58), <Body shot={eyeShot} dark={false}>{(s) => <ProEye t={s} />}</Body>],
+  [S(61), <Body shot={roomOrbit(2.8)}>{ROOM((s) => <Dreams t={s} />)}</Body>],
   [S(63), <Percent lo={0} hi={2} label="~2 dreams remembered per week, on average (Wikipedia)" />],
   [S(64), <Body shot={headShot} still>{ROOM(EMPTY, 1)}</Body>],
   [S(66), <Cards title="better dream recall (Wikipedia)" items={["vivid, intense, unusual dreams", "waking during or right after", "practice: it can be trained"]} />],
-  [S(68), <Body shot={orbit(7, 4, [0, 1, -1], 0.8, 0.06)}>{ROOM((s) => <DreamBubbles t={s} />)}</Body>],
-  [S(70), <Body shot={roomShot}>{ROOM((s) => <DreamBubbles t={s} />)}</Body>],
-  [S(77), <Body shot={orbit(8, 3, [0, 1, 0], 1.0, 0.06)}>{ROOM((s) => <Walker t={s} />)}</Body>],
+  [S(68), <Body shot={roomOrbit(0.8)}>{ROOM((s) => <Dreams t={s} />)}</Body>],
+  [S(70), <Body shot={roomShot}>{ROOM((s) => <Dreams t={s} />)}</Body>],
+  [S(77), <Body shot={roomOrbit(1.0)}>{ROOM((s) => <Mannequin t={s} position={[-0.7 + ((s * 0.22) % 1.8), 0, 1.35]} rotation={Math.PI / 2} />)}</Body>],
 ];
 const OVER: [number, number, React.ReactNode][] = [
   [S(0), S(1), <Line text="Awake, but can't move?" size={76} y={120} />],

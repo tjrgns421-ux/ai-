@@ -3,8 +3,9 @@ import { AbsoluteFill, Easing, Html5Audio, Img, Sequence, interpolate, staticFil
 import * as THREE from "three";
 import { useFonts } from "../StyleFrames";
 import { makeTimeline } from "../sn02/engine";
-import { BodyStage, ShotB } from "./Body3D";
-import { Bedroom, Shadow, SignalEye } from "./Sleep3D";
+import { ProStage, ShotX as ShotB } from "./Pro3D";
+import { Hdri, RealBedroom as Bedroom } from "./ProModels";
+import { Presence as Shadow, ProEye as SignalEye } from "./ProSleep";
 import w1 from "../../public/cm12s1/narration.words.json";
 import l1 from "../../public/cm12s1/lines.json";
 import w2 from "../../public/cm12s2/narration.words.json";
@@ -62,11 +63,11 @@ const Sprout: React.FC<{ pose: string; x?: number; y?: number; size?: number }> 
   return <Img src={staticFile(`sprout/${pose}.png`)} style={{ position: "absolute", left: x - size / 2 + Math.sin(s * 0.7) * 24, top: y - size / 2 + Math.sin(s * 1.4) * 16 + interpolate(lf, [0, 5, 10, 14], [60, -26, 6, 0], cl), width: size, height: size, transform: `rotate(${Math.sin(s * 0.9) * 8}deg)`, filter: "drop-shadow(0 0 24px rgba(127,227,255,0.45))" }} />;
 };
 type ShotFn = (s: number) => ShotB;
-const Land: React.FC<{ shot: ShotFn; children: (s: number) => React.ReactNode; night?: boolean; badge?: string }> = ({ shot, children, night, badge = "ILLUSTRATION" }) => {
+const Land: React.FC<{ shot: ShotFn; children: (s: number) => React.ReactNode; night?: boolean; badge?: string }> = ({ shot, children, night, badge = "ILLUSTRATION · 3D models CC0" }) => {
   const s = useCurrentFrame() / FPS;
   return (
     <AbsoluteFill>
-      <BodyStage shot={shot(s)} width={1080} height={1920} dark={night}>{children(s)}</BodyStage>
+      {night ? <ProStage shot={shot(s)} width={1080} height={1920} dark room={false} sun={0.15}><Hdri intensity={0.25} />{children(s)}</ProStage> : <ProStage shot={shot(s)} width={1080} height={1920} bg="#10141E">{children(s)}</ProStage>}
       <Badge text={badge} />
     </AbsoluteFill>
   );
@@ -101,15 +102,15 @@ const Captions: React.FC<{ b: (typeof B)[number] }> = ({ b }) => {
 const plan = (n: number, L: number[], E: number): { scenes: [number, React.ReactNode][]; over: [number, number, React.ReactNode][] } => {
   const end = L[L.length - 1];
   const common: [number, number, React.ReactNode][] = [[end, E, <EndCard />]];
-  const head: ShotFn = () => ({ pos: V(2.2, 2.6, 2.2), look: V(0, 0.6, -1.8), fov: 55 });
+  const head: ShotFn = () => ({ pos: V(0.45, 1.2, 0.15), look: V(0, 0.72, -0.6), fov: 50 });
   if (n === 1)
     return {
       scenes: [
         [0, <Land shot={head} night>{(s) => <Bedroom t={s} awake={1} />}</Land>],
-        [L[1], <Land shot={orbit(8, 4, 0.5, 0.7, 0.08, 55)} night>{(s) => <Bedroom t={s} awake={1}><Shadow t={s} /></Bedroom>}</Land>],
-        [L[2], <Land shot={() => ({ pos: V(4, 3, 3), look: V(1.5, 1.5, -1.2), fov: 55 })} night>{(s) => <Bedroom t={s} awake={1}><Shadow t={s} /></Bedroom>}</Land>],
+        [L[1], <Land shot={orbit(3.2, 1.0, 0.6, 0.5, 0.05, 55)} night>{(s) => <Bedroom t={s} awake={1}><Shadow t={s} /></Bedroom>}</Land>],
+        [L[2], <Land shot={() => ({ pos: V(1.9, 1.4, 1.6), look: V(0.7, 1.1, -0.3), fov: 55 })} night>{(s) => <Bedroom t={s} awake={1}><Shadow t={s} /></Bedroom>}</Land>],
         [L[3], <Land shot={head} night>{(s) => <Bedroom t={s} awake={1} />}</Land>],
-        [L[4], <Land shot={orbit(8, 4, 0.5, 2.0, 0.08, 55)} night>{(s) => <Bedroom t={s} awake={1}><Shadow t={s} o={0.5} /></Bedroom>}</Land>],
+        [L[4], <Land shot={orbit(3.2, 1.0, 0.6, 1.0, 0.05, 55)} night>{(s) => <Bedroom t={s} awake={1}><Shadow t={s} o={0.5} /></Bedroom>}</Land>],
       ],
       over: [
         [0, L[1], <Top><Box size={84}>Awake, but<br />can't move?</Box></Top>],
@@ -121,11 +122,11 @@ const plan = (n: number, L: number[], E: number): { scenes: [number, React.React
         ...common,
       ],
     };
-  const eye: ShotFn = (s) => ({ pos: V(0.3 * Math.sin(s * 0.3), 0, 6), look: V(0, 0, 0), fov: 45 });
+  const eye: ShotFn = (s) => ({ pos: V(0.3 * Math.sin(s * 0.3), 0, 6.5), look: V(0, 0, 0), fov: 40 });
   return {
     scenes: [
       [0, <Land shot={eye}>{(s) => <SignalEye t={s} />}</Land>],
-      [L[1], <Land shot={orbit(8, 4, 0.5, 0.7, 0.08, 55)} night>{(s) => <Bedroom t={s} />}</Land>],
+      [L[1], <Land shot={orbit(3.2, 1.0, 0.6, 0.5, 0.05, 55)} night>{(s) => <Bedroom t={s} />}</Land>],
       [L[2], <Land shot={eye}>{(s) => <SignalEye t={s} />}</Land>],
       [L[3], <Land shot={head} night>{(s) => <Bedroom t={s} />}</Land>],
       [L[4], <Land shot={eye}>{(s) => <SignalEye t={s * 2} />}</Land>],
