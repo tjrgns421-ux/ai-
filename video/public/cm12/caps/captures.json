@@ -1,0 +1,92 @@
+{
+ "sp-rate": {
+  "w": 787,
+  "h": 146,
+  "source": "Wikipedia",
+  "marks": {
+   "Between 8% to 50%": [
+    {
+     "x": 12,
+     "y": 4,
+     "w": 288,
+     "h": 34
+    }
+   ]
+  }
+ },
+ "sp-cause": {
+  "w": 1339,
+  "h": 94,
+  "source": "Wikipedia",
+  "marks": {
+   "has not been concretely identified": [
+    {
+     "x": 572,
+     "y": 4,
+     "w": 477,
+     "h": 34
+    }
+   ]
+  }
+ },
+ "dream-unknown": {
+  "w": 1433,
+  "h": 146,
+  "source": "Wikipedia",
+  "marks": {
+   "what the purpose of dreaming is": [
+    {
+     "x": 49,
+     "y": 108,
+     "w": 455,
+     "h": 34
+    }
+   ]
+  }
+ },
+ "walk-dream": {
+  "w": 1136,
+  "h": 42,
+  "source": "Wikipedia",
+  "marks": {
+   "little to do with dreaming": [
+    {
+     "x": 770,
+     "y": 4,
+     "w": 345,
+     "h": 34
+    }
+   ]
+  }
+ },
+ "lucid-1975": {
+  "w": 1429,
+  "h": 94,
+  "source": "Wikipedia",
+  "marks": {
+   "send a message directly from dreams": [
+    {
+     "x": 202,
+     "y": 56,
+     "w": 534,
+     "h": 34
+    }
+   ]
+  }
+ },
+ "ehs-cause": {
+  "w": 462,
+  "h": 42,
+  "source": "Wikipedia",
+  "marks": {
+   "The cause of EHS is unknown": [
+    {
+     "x": 12,
+     "y": 4,
+     "w": 429,
+     "h": 34
+    }
+   ]
+  }
+ }
+}

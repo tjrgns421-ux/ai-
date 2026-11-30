@@ -1,0 +1,9 @@
+[
+ {"name":"sp-rate","url":"https://en.wikipedia.org/wiki/Sleep_paralysis","find":"Between 8% to 50% of people","until":"regular episodes.","marks":["Between 8% to 50%"],"source":"Wikipedia"},
+ {"name":"sp-cause","url":"https://en.wikipedia.org/wiki/Sleep_paralysis","find":"The pathophysiology of sleep paralysis","until":"about its cause.","marks":["has not been concretely identified"],"source":"Wikipedia"},
+ {"name":"dream-unknown","url":"https://en.wikipedia.org/wiki/Dream","find":"It is not known where in the brain dreams originate","until":"(or brain or mind).","marks":["what the purpose of dreaming is"],"source":"Wikipedia"},
+ {"name":"ehs-cause","url":"https://en.wikipedia.org/wiki/Exploding_head_syndrome","find":"There is currently no known cause of EHS.","until":"no known cause of EHS.","marks":["no known cause"],"source":"Wikipedia"},
+ {"name":"walk-dream","url":"https://en.wikipedia.org/wiki/Sleepwalking","find":"Sleepwalking, contrary to most belief","until":"to do with dreaming.","marks":["little to do with dreaming"],"source":"Wikipedia"},
+ {"name":"lucid-1975","url":"https://en.wikipedia.org/wiki/Lucid_dream","find":"In 1975, Dr. Keith Hearne","until":"waking world.","marks":["send a message directly from dreams"],"source":"Wikipedia"},
+ {"name":"recall","url":"https://en.wikipedia.org/wiki/Dream","find":"Adults report remembering around two dreams per week","until":"on average.","marks":["around two dreams per week"],"source":"Wikipedia"}
+]
