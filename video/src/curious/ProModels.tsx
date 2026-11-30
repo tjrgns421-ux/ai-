@@ -16,7 +16,7 @@ const loadGltf = (id: string) => {
 /** A Poly Haven model by id, cloned per use. Holds the render until it has loaded. */
 export const Model: React.FC<{ id: string; position?: [number, number, number]; rotation?: [number, number, number]; scale?: number }> = ({ id, position, rotation, scale = 1 }) => {
   const [obj, setObj] = useState<THREE.Object3D | null>(null);
-  const [h] = useState(() => delayRender(`model ${id}`));
+  const [h] = useState(() => delayRender(`model ${id}`, { timeoutInMilliseconds: 180000 }));
   const { advance } = useThree();
   useEffect(() => {
     loadGltf(id).then((g) => { setObj(g.scene.clone(true)); }).catch((e) => { console.error(e); continueRender(h); });
@@ -32,7 +32,7 @@ let hdrPromise: Promise<THREE.DataTexture> | null = null;
 /** Uses an HDRI as the scene's environment light (reflections and soft fill). */
 export const Hdri: React.FC<{ file?: string; intensity?: number; rotation?: number }> = ({ file = "hdri/hotel_room_1k.hdr", intensity = 0.3, rotation = 0 }) => {
   const { gl, scene } = useThree();
-  const [h] = useState(() => delayRender("hdri"));
+  const [h] = useState(() => delayRender("hdri", { timeoutInMilliseconds: 180000 }));
   useEffect(() => {
     if (!hdrPromise) hdrPromise = new HDRLoader().loadAsync(staticFile(file));
     hdrPromise.then((tex) => {
