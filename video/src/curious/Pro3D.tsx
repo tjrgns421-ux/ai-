@@ -14,7 +14,7 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 // Built only on three.js core + examples (no extra packages). Scenes remain ILLUSTRATIONS.
 export type ShotX = { pos: THREE.Vector3; look: THREE.Vector3; fov?: number };
 
-const FX: React.FC<{ sh: ShotX; bg: string; env: number; bloom: number; ao: boolean; width: number; height: number }> = ({ sh, bg, env, bloom, ao, width, height }) => {
+const FX: React.FC<{ sh: ShotX; bg: string; env: number; bloom: number; ao: boolean; width: number; height: number; room: boolean }> = ({ sh, bg, env, bloom, ao, width, height, room }) => {
   const { gl, scene, camera } = useThree();
   camera.position.copy(sh.pos);
   camera.lookAt(sh.look);
@@ -35,9 +35,11 @@ const FX: React.FC<{ sh: ShotX; bg: string; env: number; bloom: number; ao: bool
     gl.shadowMap.enabled = true;
     gl.shadowMap.type = THREE.PCFSoftShadowMap;
     scene.background = new THREE.Color(bg);
-    scene.environment = envTex;
-    scene.environmentIntensity = env;
-  }, [gl, scene, bg, envTex, env]);
+    if (room) {
+      scene.environment = envTex;
+      scene.environmentIntensity = env;
+    }
+  }, [gl, scene, bg, envTex, env, room]);
   const composer = useMemo(() => {
     const comp = new EffectComposer(gl);
     comp.setSize(width, height);
@@ -47,7 +49,7 @@ const FX: React.FC<{ sh: ShotX; bg: string; env: number; bloom: number; ao: bool
       g.updateGtaoMaterial({ radius: 0.6, distanceExponent: 1.5, thickness: 1.5, scale: 1.2 });
       comp.addPass(g);
     }
-    if (bloom > 0) comp.addPass(new UnrealBloomPass(new THREE.Vector2(width, height), bloom, 0.6, 0.82));
+    if (bloom > 0) comp.addPass(new UnrealBloomPass(new THREE.Vector2(width, height), bloom, 0.6, 0.92));
     comp.addPass(new OutputPass());
     return comp;
   }, [gl, scene, camera, width, height, bloom, ao]);
@@ -65,11 +67,11 @@ const FX: React.FC<{ sh: ShotX; bg: string; env: number; bloom: number; ao: bool
 };
 
 /** Drop-in stage with the pro look. `dark` = night scene. */
-export const ProStage: React.FC<{ shot: ShotX; children?: React.ReactNode; width?: number; height?: number; bg?: string; dark?: boolean; bloom?: number; ao?: boolean }> = ({ shot, children, width = 1920, height = 1080, bg = "#1B2433", dark, bloom = 0.5, ao = true }) => (
+export const ProStage: React.FC<{ shot: ShotX; children?: React.ReactNode; width?: number; height?: number; bg?: string; dark?: boolean; bloom?: number; ao?: boolean; room?: boolean; sun?: number }> = ({ shot, children, width = 1920, height = 1080, bg = "#1B2433", dark, bloom = 0.5, ao = true, room = true, sun }) => (
   <ThreeCanvas width={width} height={height} gl={{ antialias: true }} camera={{ fov: shot.fov ?? 40, near: 0.05, far: 500 }}>
-    <FX sh={shot} bg={dark ? "#05070D" : bg} env={dark ? 0.18 : 0.8} bloom={bloom} ao={ao} width={width} height={height} />
+    <FX sh={shot} bg={dark ? "#05070D" : bg} env={dark ? 0.18 : 0.8} bloom={bloom} ao={ao} width={width} height={height} room={room} />
     <hemisphereLight args={["#DDE8FF", "#201820", dark ? 0.12 : 0.5]} />
-    <directionalLight position={[4, 7, 5]} intensity={dark ? 0.5 : 2.4} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-radius={6}
+    <directionalLight position={[4, 7, 5]} intensity={sun ?? (dark ? 0.5 : 2.4)} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-radius={6}
       shadow-camera-left={-8} shadow-camera-right={8} shadow-camera-top={8} shadow-camera-bottom={-8} />
     {children}
   </ThreeCanvas>
